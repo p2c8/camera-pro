@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مرشد المصور برو</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f0eb;--sf:#fbfaf7;--ink:#1b2530;--mu:#5c6872;--ln:#dedad0;--ac:#e0a62e;--bl:#2a6f99;--pn:#0c1218;--fh:"Readex Pro",Tahoma,sans-serif;--fb:"IBM Plex Sans Arabic",Tahoma,sans-serif;--fs:17px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1319;--sf:#151c24;--ink:#dce3e9;--mu:#8e9ba6;--ln:#263140;--ac:#e9b44c;--bl:#6cb4d9;--pn:#090d12}}
+:root[data-theme="dark"]{--bg:#0e1319;--sf:#151c24;--ink:#dce3e9;--mu:#8e9ba6;--ln:#263140;--ac:#e9b44c;--bl:#6cb4d9;--pn:#090d12}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:var(--fs,17px);line-height:1.9}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pn);z-index:10}
+h1,h2{font-family:var(--fh);line-height:1.3;margin:0}
+[hidden]{display:none!important}
+.w{max-width:780px;margin:0 auto;padding:0 20px}
+header{background:radial-gradient(700px 360px at 50% 0,#e9b44c26,transparent),linear-gradient(#0c1218,#0a0f14);color:#e8eef2;padding:40px 0 34px}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+@media(min-width:640px){.hero{flex-direction:row;text-align:right;gap:40px}}
+.lw{text-align:center;flex:none}
+.lens{position:relative;width:156px;height:156px;border-radius:50%;margin:0 auto;cursor:pointer;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2d3d4f,#0a0f14 72%);box-shadow:0 0 0 6px #ffffff0d,0 0 0 7px #ffffff26,0 24px 70px #e9b44c2e;animation:fl 6s ease-in-out infinite}
+.lens::before{content:"";position:absolute;inset:16px;border-radius:50%;background:conic-gradient(#e9b44c,#6e5116,#e9b44c,#6e5116,#e9b44c)}
+.lens i{position:relative;width:var(--p,88px);height:var(--p,88px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b5d7e,#04080c 66%);box-shadow:inset 0 0 18px #000;transition:width .5s,height .5s}
+.cap{display:block;margin-top:12px;font-family:var(--fh);font-weight:600;color:#e9b44c;direction:ltr}
+.lw small{display:block;color:#93a3ae;font-size:13px;line-height:1.6;max-width:190px;margin:4px auto 0}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.kick{display:inline-block;font-size:13px;color:#e9b44c;border:1px solid #e9b44c55;border-radius:99px;padding:0 14px}
+header h1{font-size:clamp(34px,9vw,58px);margin:10px 0 6px;background:linear-gradient(90deg,#fff,#e9b44c);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:#a9b8c2;margin:0 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media(min-width:640px){.stats{justify-content:flex-start}}
+.stats span{font-size:14px;background:#ffffff12;border:1px solid #ffffff14;border-radius:99px;padding:2px 14px}
+#nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#090d12e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;gap:6px;overflow-x:auto;padding:10px 20px;border-bottom:1px solid #ffffff12}
+#nav button{flex:none;font:inherit;font-size:15px;font-weight:500;border:1px solid transparent;border-radius:99px;padding:5px 16px;background:transparent;color:#aebcc6;cursor:pointer}
+#nav button[aria-pressed="true"]{background:#e9b44c;color:#1a1405}
+section{padding:30px 0 12px;animation:up .4s ease}
+h2{font-size:23px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--ac)}
+.sub{color:var(--mu);margin:0 0 18px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font:inherit;font-size:15px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:5px 16px;border-radius:99px;cursor:pointer;transition:border-color .2s}
+.chip:hover{border-color:var(--ac)}
+.chip[aria-pressed="true"]{background:var(--ac);color:#1a1405;border-color:var(--ac);font-weight:500}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.big div{background:linear-gradient(160deg,#18222d,#0d141b);border:1px solid #ffffff14;border-radius:14px;padding:16px 6px;text-align:center;color:#e8eef2}
+.big small{display:block;color:#93a3ae;font-size:13px;line-height:1.5}
+.big b{font-family:var(--fh);font-size:clamp(16px,5vw,26px);color:#e9b44c;display:block;direction:ltr;margin-top:4px}
+.rows,.calc,.soc,.meter{background:var(--sf);border:1px solid var(--ln);border-radius:14px}
+.rows{overflow:hidden}
+.rows p{margin:0;padding:11px 18px;border-bottom:1px solid var(--ln)}
+.rows p:last-child{border:0}
+.tag{display:inline-block;font-size:12px;line-height:1.7;padding:0 10px;border-radius:99px;background:var(--ac);color:#1a1405;margin-inline-end:8px}
+.tag.r{background:var(--bl);color:#fff}
+.calc{padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+select{font:inherit;font-size:15px;padding:5px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink)}
+.file{display:block;width:100%;font:inherit;padding:18px;border:2px dashed var(--bl);border-radius:14px;background:var(--sf);color:var(--ink);margin-bottom:14px}
+.pv{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin-bottom:10px}
+.note{color:var(--mu);font-size:14px}
+.stage{position:relative;height:176px;border-radius:14px;overflow:hidden;background:#5f7684;margin-bottom:12px}
+#scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around}
+.ball{width:42px;height:42px;border-radius:50%;background:#3f8fb8}
+.ball.s{background:#e9b44c;width:62px;height:62px}
+#trail{position:absolute;bottom:12px;right:16px;height:12px;border-radius:6px;background:linear-gradient(90deg,#fff0,#fff);width:4px}
+#noise{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:overlay}
+.meter{font-family:var(--fh);font-weight:600;text-align:center;padding:10px;margin-bottom:12px}
+.ctl{display:grid;grid-template-columns:64px 1fr 74px;gap:10px;align-items:center}
+.ctl output{direction:ltr;text-align:left;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.soc{display:block;padding:18px;margin-bottom:12px;color:var(--ink);text-decoration:none;font-family:var(--fh);font-weight:600;transition:border-color .2s}
+.soc:hover{border-color:var(--ac)}
+.soc span{display:block;direction:ltr;text-align:right;color:var(--bl);font-weight:400}
+footer{padding:30px 0 44px;color:var(--mu);font-size:14px;border-top:1px solid var(--ln);margin-top:24px}
+footer a{color:var(--bl);text-decoration:none;margin-inline-end:16px;direction:ltr;display:inline-block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.app{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.app.top{border-color:var(--ac)}
+.app b{font-family:var(--fh);font-size:18px;margin-inline-end:8px}
+.app p{margin:4px 0 0}
+.mt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px;font-size:14px;color:var(--mu)}
+.sc{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--ln);margin-bottom:14px}
+.sc svg{display:block;width:100%;height:auto}
+.sc .ov{position:absolute;inset:0;pointer-events:none}
+.bar{height:10px;border-radius:99px;background:var(--ln);overflow:hidden;margin:6px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--ac));transition:width .4s}
+.task{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;margin-bottom:8px;cursor:pointer;transition:opacity .2s}
+.task input{margin-top:8px;width:20px;height:20px;accent-color:var(--ac);flex:none}
+.task.d{opacity:.55}
+.task b{display:block;font-family:var(--fh)}
+.sk{height:210px;background:#4f8fd6;transition:background .6s}
+.sk i{position:absolute;width:46px;height:46px;border-radius:50%;transform:translate(-50%,50%);transition:all .6s;box-shadow:0 0 50px 14px var(--g,#fff)}
+.sk::after{content:"";position:absolute;inset:auto 0 0 0;height:74px;background:#0b1320;clip-path:polygon(0 60%,15% 30%,32% 55%,52% 15%,72% 50%,88% 28%,100% 55%,100% 100%,0 100%)}
+.cv{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:10px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.sg div{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 14px}
+.sg b{font-family:var(--fh)}
+.sg .bar{margin:6px 0 2px}
+.pal{display:flex;gap:6px;margin:0 0 14px}
+.pal span{flex:1;height:46px;border-radius:10px;border:1px solid var(--ln);display:flex;align-items:flex-end;justify-content:center;font-size:10px;direction:ltr;color:#fff;text-shadow:0 0 3px #000}
+.fb{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:50px;height:50px;border-radius:50%;border:1px solid var(--ln);background:var(--ac);color:#1a1405;font:700 18px var(--fh);cursor:pointer;box-shadow:0 6px 20px #0006}
+.fp{position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;width:min(310px,calc(100vw - 32px));background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;box-shadow:0 12px 40px #0007}
+svg text{font-family:var(--fb)}
+.fp{max-height:72vh;overflow:auto}
+.in{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.in label{display:block;font-size:14px;color:var(--mu)}
+.in select,.in input{width:100%;font:inherit;font-size:15px;padding:6px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink)}
+.ab{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.ab p{margin:0 0 14px;line-height:2}
+.ab p:last-child{margin:0}
+.ab .q{border-inline-start:4px solid var(--ac);padding:2px 14px;font-family:var(--fh);font-size:19px;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="w hero">
+<div class="lw"><div class="lens" id="lens" role="button" tabindex="0" aria-label="غيّر فتحة العدسة"><i></i></div><span class="cap" id="fv"></span><small>اضغط العدسة: كل ما صغر الرقم انفتحت أكثر وصارت الخلفية أنعم.</small></div>
+<div><span class="kick">للكاميرا والفيديو والجوال</span><h1>مرشد المصور برو</h1><p>إعدادات جاهزة وزوايا وتحليل لصورتك، عشان تصوّر مثل المحترفين.</p>
+<div class="stats"><span>١٣ موقف جاهز</span><span>٣٢ زاوية</span><span>تحليل صورتك</span></div></div>
+</div></header>
+<nav id="nav" aria-label="الأقسام"><button>⚙️ الإعدادات</button><button>🖼️ حلّل صورتك</button><button>📐 الزوايا</button><button>🎛️ جرّب</button><button>🛠️ البرامج</button><button>🎨 الألوان</button><button>🧩 التكوين</button><button>🏆 التحدي</button><button>🌅 الضوء</button><button>🎒 الشنطة</button><button>📖 المصطلحات</button><button>🧠 اختبر نفسك</button><button>📷 الكاميرات</button><button>🎥 السينما</button><button>🧮 الأدوات</button><button>📱 الجوال</button><button>👤 من نحن</button><button>📲 تواصل</button></nav>
+<main class="w">
+
+<section id="s0"><h2>إعدادات جاهزة</h2><p class="sub">اختر القسم ثم الموقف.</p>
+<div class="chips" id="tb"></div><div class="chips" id="ch"></div>
+<div class="big" aria-live="polite"><div><small id="l0"></small><b id="v0"></b></div><div><small id="l1"></small><b id="v1"></b></div><div><small id="l2"></small><b id="v2"></b></div></div>
+<div class="rows" id="rw"></div>
+<h2 style="margin-top:22px">قاعدة ١٨٠° للفيديو</h2><p class="sub">الغالق = ضعف الفريمات.</p>
+<div class="calc"><label for="fps">الفريمات:</label><select id="fps"><option>24</option><option>25</option><option>30</option><option>50</option><option>60</option><option>120</option></select><span>الغالق:</span><b id="shut" style="direction:ltr"></b></div>
+</section>
+
+<section id="s1" hidden><h2>حلّل صورة المكان</h2><p class="sub">ارفع صورة، ويقترح لك الموقع إعدادات. الصورة تبقى في جهازك.</p>
+<input type="file" id="pic" accept="image/*" class="file" aria-label="اختر صورة">
+<div id="an" hidden><img id="pv" hidden alt=""><canvas id="cv" class="cv" aria-label="الصورة مع شبكة الأثلاث ونقطة الاهتمام"></canvas><div class="sg" id="sg"></div><canvas id="hg" width="400" height="90" class="cv"></canvas><div class="pal" id="pl2"></div><div class="rows" id="st" style="margin-bottom:14px"></div>
+<div class="calc"><label for="pl">المكان:</label><select id="pl"><option value="2">ليل</option><option value="6">داخل البيت</option><option value="9">قرب نافذة أو ظل</option><option value="10">غروب</option><option value="12">غائم</option><option value="15">شمس قوية</option></select><label for="pu">الهدف:</label><select id="pu"><option value="p">بورتريه</option><option value="l">مناظر</option><option value="a">حركة</option><option value="124">فيديو 24</option><option value="130">فيديو 30</option></select></div>
+<div class="big" aria-live="polite"><div><small>الفتحة</small><b id="ra"></b></div><div><small>الغالق</small><b id="rs"></b></div><div><small>ISO</small><b id="ri"></b></div></div>
+<div class="rows" id="rr"></div></div></section>
+
+<section id="s2" hidden><h2>زوايا التصوير</h2><p class="sub">مرتبة حسب العدسة، وفيها المشهورة وغير المشهورة.</p>
+<div class="chips" id="am"></div><div class="chips" id="ag"></div><div class="rows" id="ar"></div></section>
+
+<section id="s3" hidden><h2>مثلث التعريض</h2><p class="sub">حرّك الأرقام وشوف التأثير.</p>
+<div class="chips" id="lt"></div>
+<div class="stage" aria-hidden="true"><div id="scene"><div class="ball" id="bn"></div><div class="ball s"></div><div class="ball" id="bf"></div></div><div id="trail"></div><svg id="noise" width="100%" height="100%"><filter id="nf"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#nf)"/></svg></div>
+<div class="meter" id="mt" aria-live="polite"></div>
+<div class="ctl"><label for="ap">الفتحة</label><input id="ap" type="range" min="0" max="7" value="3"><output id="apo"></output></div>
+<div class="ctl"><label for="sh">السرعة</label><input id="sh" type="range" min="0" max="11" value="6"><output id="sho"></output></div>
+<div class="ctl"><label for="is">ISO</label><input id="is" type="range" min="0" max="6" value="0"><output id="iso"></output></div>
+<p class="note">فتحة أوسع = خلفية أنعم. غالق أبطأ = أثر حركة. ISO أعلى = حبيبات.</p></section>
+
+<section id="s4" hidden><h2>أفضل برامج التعديل</h2><p class="sub">اختر المجال والجهاز، وشوف الأنسب لك. الأسعار تتغير، فتأكد منها قبل الشراء.</p>
+<div class="chips" id="a1"></div><div class="chips" id="a2"></div><div class="chips" id="a3"></div>
+<div id="apl"></div>
+<div class="rows"><p><b>مسار عمل مقترح:</b> صوّر RAW، عدّل الألوان في Lightroom أو Snapseed، وجمّع الفيديو في CapCut أو DaVinci Resolve.</p><p><b>نصيحة:</b> أتقن برنامجًا واحدًا شهرًا كاملًا قبل ما تغيّره. أسلوبك يتكوّن من الثبات.</p></div></section>
+<section id="s5" hidden><h2>استوديو الألوان</h2><p class="sub">جرّب ستايلات التلوين على مشهد تجريبي، وخذ الوصفة.</p>
+<div class="chips" id="cc"></div><div class="sc" id="cs"></div>
+<div class="rows" id="ct" style="margin-bottom:14px"></div>
+<div class="ctl"><label for="cb">السطوع</label><input id="cb" type="range" min="70" max="130" value="100"><output id="cbo">100%</output></div>
+<div class="ctl"><label for="cn">التباين</label><input id="cn" type="range" min="60" max="150" value="100"><output id="cno">100%</output></div>
+<div class="ctl"><label for="csat">التشبع</label><input id="csat" type="range" min="0" max="200" value="100"><output id="cvo">100%</output></div></section>
+<section id="s6" hidden><h2>قواعد التكوين</h2><p class="sub">اختر قاعدة وشوف خطوطها على المشهد.</p>
+<div class="chips" id="cp"></div><div class="sc" id="cm"></div><div class="rows" id="cr"></div></section>
+<section id="s7" hidden><h2>تحدي ٧ أيام</h2><p class="sub">مهمة كل يوم، وتقدمك يتحفظ في جوالك.</p>
+<div class="bar"><i id="pg"></i></div><p class="note" id="pt"></p><div id="tl"></div>
+<button class="chip" id="chr">إعادة التحدي</button></section>
+<section id="s8" hidden><h2>ضوء اليوم</h2><p class="sub">حرّك الوقت وشوف الضوء يتغير مع الإعدادات المناسبة.</p>
+<div class="sc sk" id="sk2"><i id="sn"></i></div>
+<div class="ctl"><label for="tm">الوقت</label><input id="tm" type="range" min="0" max="7" value="5"><output id="tmo"></output></div>
+<div class="rows" id="tr" style="margin-top:12px"></div></section>
+<section id="s9" hidden><h2>شنطة المصور</h2><p class="sub">علّم على اللي جهّزته، ويتحفظ في جوالك.</p>
+<div class="chips" id="gc"></div><div id="gl"></div></section>
+<section id="s10" hidden><h2>قاموس المصطلحات</h2><p class="sub">ابحث عن أي مصطلح.</p>
+<input type="search" id="gq" class="file" style="border-style:solid" placeholder="مثال: ISO أو بوكيه" aria-label="ابحث عن مصطلح"><div class="rows" id="gt"></div></section>
+<section id="s11" hidden><h2>اختبر نفسك</h2><p class="sub">اختر مستواك، وتتختبر على حسبه.</p><div id="qb"></div></section>
+<section id="s12" hidden><h2>أفضل الكاميرات وأسعارها</h2><p class="sub">من المبتدئ للاحتراف. الأسعار بالدولار لجسم الكاميرا فقط، وتتغير بالعروض.</p>
+<div class="chips" id="k1"></div><div id="kl"></div>
+<div class="rows"><p><b>انتبه للميزانية:</b> أضف للسعر عدسة وكروت ذاكرة وحقيبة وبطارية إضافية، فالكلفة الفعلية أعلى.</p><p><b>نصيحة:</b> الأسعار أمريكية تقريبية حسب مصادر نوفمبر ٢٠٢٦ وتختلف حسب بلدك. اشترِ العدسة الجيدة قبل الجسم الأغلى، وجرّب الكاميرا بيدك قبل الشراء.</p></div></section>
+<section id="s13" hidden><h2>التصوير السينمائي</h2><p class="sub">من الإعدادات إلى الألوان، مثل صناع الأفلام.</p><div class="pc"><div class="chips" id="cn1"></div><div class="rows" id="cn2"></div></div></section>
+<section id="s14" hidden><h2>أدوات التعريض الاحترافية</h2><p class="sub">احسب بدل ما تخمّن: تعريض، ND، عمق ميدان، تايم لابس، وتخزين.</p><div class="pc"><div class="chips" id="tl1"></div><div id="tli"></div><div class="rows" id="tlo"></div></div></section>
+<section id="s15" hidden><h2>إعدادات الجوال</h2><p class="sub">آيفون وأندرويد: الإعدادات الأفضل للصور والفيديو.</p><div class="pc"><div class="chips" id="ph1"></div><div class="rows" id="ph2"></div></div></section>
+<section id="s16" hidden><h2>من نحن</h2>
+<div class="ab">
+<p>أنا أصيل الزوايدة، هاوٍ للتصوير وصناعة المحتوى البصري، بدأت رحلتي بشغف وفضول، وتعلّمت من خلال التجربة والمحاولة والخطأ.</p>
+<p>خلال رحلتي، مررت بتجارب كثيرة، وواجهت تحديات كنت أتمنى وقتها أن أجد شخصًا يوجّهني أو يشاركني خبرته، لكنني لم أجد من يرافقني في بداياتي.</p>
+<p>ومن هنا جاءت فكرة هذا الموقع؛ أن أشارك ما تعلمته، والخبرات التي اكتسبتها، وكل ما كان من الممكن أن يساعدني عندما بدأت.</p>
+<p class="q">أؤمن أن المعرفة لا تكتمل بالاحتفاظ بها، بل بمشاركتها مع الآخرين.</p>
+<p>هذا الموقع ليس مجرد مساحة للتصوير، بل مساحة لكل شخص يبدأ رحلته، حتى لا يضطر أن يتعلم كل شيء وحده.</p>
+</div>
+<div class="chips"><a class="chip" href="https://www.instagram.com/b9al5" target="_blank" rel="noopener" style="text-decoration:none">Instagram @b9al5</a><a class="chip" href="https://www.snapchat.com/add/b9al6" target="_blank" rel="noopener" style="text-decoration:none">Snapchat @b9al6</a></div></section>
+<section id="s17" hidden><h2>تابعني</h2><p class="sub">لقطات ونصائح وفلاتر.</p>
+<a class="soc" href="https://www.instagram.com/b9al5" target="_blank" rel="noopener">إنستقرام<span>@b9al5</span></a>
+<a class="soc" href="https://www.snapchat.com/add/b9al6" target="_blank" rel="noopener">سناب شات<span>@b9al6</span></a></section>
+</main><button class="fb" id="fbt" aria-label="تغيير الخط" aria-expanded="false">Aa</button><div class="fp" id="fp" hidden><b>اختر الخط</b><div class="chips" id="fc" style="margin:10px 0"></div><div class="calc" style="margin:0"><span>الحجم</span><button class="chip" id="fm">A−</button><button class="chip" id="fpz">A+</button><button class="chip" id="fr">إعادة</button></div><p class="note" id="fmsg" hidden style="margin:8px 0 0">⚠ الخطوط اللي عليها علامة ما تحمّلت على جهازك (ممكن الشبكة تمنعها). جرّب «نسخ الجهاز» أو «سيريف» أو «نظام».</p></div>
+<footer><div class="w"><a href="https://www.instagram.com/b9al5" target="_blank" rel="noopener">Instagram @b9al5</a><a href="https://www.snapchat.com/add/b9al6" target="_blank" rel="noopener">Snapchat @b9al6</a><br>الأرقام نقطة بداية، والتجربة هي اللي تعلّمك.</div></footer>
+<script>
+const $=x=>document.getElementById(x);
+function chips(el,arr,fn,k){el.innerHTML="";arr.forEach((x,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=x;b.onclick=()=>{[...el.children].forEach((c,j)=>c.setAttribute("aria-pressed",j==i));fn(i)};el.appendChild(b)});el.children[k||0].click()}
+const nb=[...document.querySelectorAll("#nav button")];
+nb.forEach((b,i)=>b.onclick=()=>{nb.forEach((x,j)=>{x.setAttribute("aria-pressed",j==i);$("s"+j).hidden=j!=i});scrollTo(0,0)});
+nb[0].click();
+
+const T=[
+{n:"📷 كاميرا",l:["الفتحة","الغالق","ISO"],s:[
+{n:"بورتريه",v:["f/2.8–f/4","1/200","100–400"],r:[["الوضع","أولوية الفتحة"],["التركيز","نقطة على العين"],["العدسة","٥٥مم أو ٧٥–١٠٠مم"]],t:"ابعد الشخص عن الخلفية مترين لخلفية ناعمة."},
+{n:"شمس قوية",v:["f/5.6","1/500","100"],r:[["الأبيض","نهار"],["القياس","نقطي على الوجه"],["العدسة","٧٥–١٣٥مم"]],t:"اجعل الشمس خلف الشخص وقف في ظل مفتوح."},
+{n:"غروب ومناظر",v:["f/8–f/11","1/125","100"],r:[["الوضع","يدوي"],["العدسة","١٨–٣٥مم"],["التعويض","−٠٫٧"]],t:"ضع عنصرًا في المقدمة لعمق المشهد."},
+{n:"حركة",v:["f/4–f/6.3","1/1000+","400–1600"],r:[["الوضع","أولوية الغالق"],["التركيز","AI Servo"],["العدسة","١٣٥–٣٠٠مم"]],t:"تتبع الموضوع بجسمك كله."},
+{n:"داخل وليل",v:["أوسع فتحة","1/80","800–3200"],r:[["الوضع","أولوية الفتحة"],["الفلاش","ارتداد عن السقف"],["الحامل","للنجوم ١٥–٢٥ ث"]],t:"قرّب الشخص من النافذة بدل رفع ISO."}]},
+{n:"🎬 فيديو",l:["الفريمات","الغالق","ISO"],s:[
+{n:"سينمائي",v:["24 fps","1/48","100–800"],r:[["الفتحة","f/2.8–f/4"],["الصورة","Log أو Neutral"],["ND","للشمس بدل رفع الغالق"]],t:"لا ترفع الغالق في الشمس، ركّب ND."},
+{n:"فلوق",v:["30 fps","1/60","100–400"],r:[["الدقة","4K"],["التركيز","تتبع الوجه"],["الصوت","مايك لاقط"]],t:"ثبّت توازن الأبيض يدويًا."},
+{n:"سلو موشن",v:["120 fps","1/240","400–1600"],r:[["الدقة","1080"],["التشغيل","نفّذه ٢٤ فريم"],["الإضاءة","تحتاج ضوء قوي"]],t:"كل ما زادت الفريمات قلّ الضوء."},
+{n:"حركة وليل",v:["60 fps","1/120","400–3200"],r:[["الفتحة","f/2–f/4"],["التركيز","تتبع مستمر"],["الثبات","جمبال أو حامل"]],t:"أضف ضوءًا عمليًا في الخلفية."}]},
+{n:"📱 جوال",l:["العدسة","التعريض","الدقة"],s:[
+{n:"بورتريه",v:["2x أو 3x","−0.3","12MP RAW"],r:[["الوضع","Portrait"],["القفل","ثبّت AE/AF"],["الضوء","جانبي أو خلفي"]],t:"تجنب الزووم الرقمي."},
+{n:"ليل",v:["1x","0","Night"],r:[["الثبات","ثبّت الجوال"],["المدة","٣–١٠ ث"],["الفلاش","مطفي"]],t:"لا تتحرك أثناء العد."},
+{n:"فيديو",v:["1x","قفل AE","4K 24/30"],r:[["التثبيت","فعّل الستابلايزر"],["الصوت","مايك خارجي"],["الأداة","جمبال صغير"]],t:"اقفل التعريض والتركيز قبل ما تبدأ."},
+{n:"مناظر",v:["0.5x و 1x","−0.7","48MP RAW"],r:[["الأفق","استخدم الشبكة"],["HDR","فعّله"],["القفل","ثبّت AE"]],t:"قلّل التعريض لحماية السماء."}]}];
+function showScene(i){const t=T[ti],s=t.s[i];for(let k=0;k<3;k++){$("l"+k).textContent=t.l[k];$("v"+k).textContent=s.v[k]}
+$("rw").innerHTML=s.r.map(r=>`<p><b>${r[0]}:</b> ${r[1]}</p>`).join("")+`<p><b>نصيحة:</b> ${s.t}</p>`}
+let ti=0;
+chips($("tb"),T.map(t=>t.n),i=>{ti=i;chips($("ch"),T[i].s.map(s=>s.n),showScene,0)},0);
+$("fps").onchange=()=>$("shut").textContent="1/"+($("fps").value*2);$("fps").onchange();
+
+const G=["واسعة 18–35مم","عادية 50مم","مقربة 70–300مم","جوال"],
+A=[[
+[[1,"مستوى العين","أسهل زاوية وأكثرها طبيعية."],[1,"من الأسفل","تضخّم المباني والأشخاص."],[0,"عبر إطار","باب أو نافذة تعطي عمقًا وقصة."],[0,"أفق مائل (Dutch)","يعطي توترًا وحركة، لا تبالغ."]],
+[[1,"٤٥° للوجه","طبيعية وتنحّف الوجه."],[1,"من الأعلى قليلًا","تبرز العينين."],[0,"من خلف الكتف","تحسّ إنك داخل المشهد."],[0,"الانعكاس","ماء أو زجاج أو نظارة."]],
+[[1,"بورتريه ضيق","يعزل الموضوع عن الخلفية."],[1,"لقطة من بعيد","تصوير الشارع بخصوصية."],[0,"ضغط الطبقات","اجعل المباني أو الجبال متراصة."],[0,"عبر أوراق أو سياج","حواف ناعمة وإحساس سري."]],
+[[1,"سيلفي علوي","زاوية مريحة للوجه."],[1,"بورتريه 2x","أفضل من الزووم الرقمي."],[0,"زاوية الضفدع","الجوال على الأرض نحو السماء."],[0,"انعكاس الشاشة أو المرآة","لقطات إبداعية بسيطة."]]
+],[
+[[1,"لقطة تأسيسية","تعرّف المكان قبل التفاصيل."],[1,"تتبع من الخلف","مشي مع الشخص."],[0,"دولي زووم","تقريب مع تبعيد، تأثير مربك."],[0,"ضفدع متحرك","من الأرض مع المشي."]],
+[[1,"لقطة متوسطة للحوار","طبيعية للكلام."],[1,"فوق الكتف","تربط بين شخصين."],[0,"POV","اللقطة بعين الشخص."],[0,"من الأعلى تمامًا","للطبخ والأكل والتفاصيل."]],
+[[1,"لقطة قريبة للوجه","تنقل الإحساس."],[1,"لقطة تفاصيل","يد أو عين أو شيء صغير."],[0,"تحويل التركيز","من عنصر قريب لبعيد."],[0,"لقطة تجسس","من بعيد خلف عناصر."]],
+[[1,"فلوق بذراع ممدودة","الوجه والخلفية معًا."],[1,"جوال على حامل","ثابت للحوار."],[0,"قطع مخفي","مرّ خلف شيء وكمّل لقطة جديدة."],[0,"120fps بطيء","لقطة سينمائية بالجوال."]]]];
+let am=0;
+chips($("am"),["📷 صور","🎬 فيديو"],i=>{am=i;chips($("ag"),G,g=>{$("ar").innerHTML=A[am][g].map(a=>`<p><span class="tag${a[0]?"":" r"}">${a[0]?"مشهورة":"غير مشهورة"}</span><b>${a[1]}</b> ${a[2]}</p>`).join("")},0)},0);
+
+const AP=[1.8,2.8,4,5.6,8,11,16,22],SH=[1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2],ISO=[100,200,400,800,1600,3200,6400];let ev=15;
+const fm=t=>t>=1?t+" ث":"1/"+Math.round(1/t),near=(a,x)=>a.reduce((b,v)=>Math.abs(Math.log(v/x))<Math.abs(Math.log(b/x))?v:b);
+function upd(){const n=AP[$("ap").value],t=SH[$("sh").value],i=ISO[$("is").value];
+$("apo").textContent="f/"+n;$("sho").textContent=fm(t);$("iso").textContent=i;
+const d=Math.log2(n*n/t)-Math.log2(i/100)-ev,a=Math.abs(d);
+$("scene").style.filter=`brightness(${Math.max(.15,Math.min(3,2**-d))})`;
+const m=$("mt");m.textContent=a<.5?"التعريض مضبوط ✓":d>0?`الصورة مظلمة ${a.toFixed(1)} ستوب`:`الصورة محروقة ${a.toFixed(1)} ستوب`;m.style.color=a<.5?"#2e9e5b":"#d9482b";
+$("bn").style.filter=$("bf").style.filter=`blur(${Math.min(14,26/n).toFixed(1)}px)`;
+$("trail").style.width=Math.min(150,Math.max(4,t*600))+"px";$("noise").style.opacity=Math.min(.9,(i-100)/4500)}
+chips($("lt"),["شمس","غائم","داخل","ليل"],i=>{ev=[15,12,6,1][i];upd()},0);
+["ap","sh","is"].forEach(x=>$(x).oninput=upd);upd();
+
+function exif(buf){const v=new DataView(buf);if(v.getUint16(0)!=0xFFD8)return null;let o=2;while(o<v.byteLength-4){if(v.getUint16(o)==0xFFE1){const t=o+10;if(v.getUint32(o+4)!=0x45786966)return null;const le=v.getUint16(t)==0x4949,r={},g2=p=>v.getUint16(p,le),g4=p=>v.getUint32(p,le),st=e=>{const n=g4(e+4),p=n>4?t+g4(e+8):e+8;let z="";for(let i=0;i<n-1;i++)z+=String.fromCharCode(v.getUint8(p+i));return z.trim()},ra=e=>g4(t+g4(e+8))/g4(t+g4(e+8)+4);
+const ifd=(p,ex)=>{const n=g2(t+p);for(let i=0;i<n;i++){const e=t+p+2+i*12,tag=g2(e);if(!ex){if(tag==0x8769)ifd(g4(e+8),1);if(tag==0x0110)r.m=st(e)}else{if(tag==0x829A)r.t=ra(e);if(tag==0x829D)r.n=ra(e);if(tag==0x8827)r.i=g2(e+8);if(tag==0x920A)r.f=ra(e);if(tag==0xA434)r.l=st(e)}}};
+ifd(g4(t+4),0);return r}o+=2+v.getUint16(o+2)}return null}
+function rec(e,u){let iso=100,N,t,nd=0;const vid=u.length==3;
+if(vid){t=1/(2*+u.slice(1));const f=()=>Math.sqrt(t*2**e*iso/100);N=f();while(N<1.8&&iso<6400){iso*=2;N=f()}N=Math.max(1.8,N);if(N>5.6){nd=Math.round(2*Math.log2(N/4));N=4}}
+else{const q={p:[2.8,1/160],l:[8,1/125],a:[4,1/1000]}[u];N=q[0];const T=()=>N*N/(2**e*iso/100);t=T();while(t>q[1]&&iso<6400){iso*=2;t=T()}while(t>q[1]&&N>1.8){N=Math.max(1.8,N/1.19);t=T()}while(t<1/4000&&N<16){N*=1.19;t=T()}t=near(SH,t)}
+return{n:near(AP,N),t,iso,nd,vid}}
+function run(){const e=+$("pl").value,u=$("pu").value,r=rec(e,u);
+$("ra").textContent="f/"+r.n;$("rs").textContent=fm(r.t);$("ri").textContent=r.iso;
+const h=[];if(r.nd)h.push(`ركّب فلتر ND بقوة ${r.nd} ستوب للحفاظ على الغالق السينمائي.`);
+if(!r.vid&&r.t>1/60)h.push("الغالق بطيء: استخدم حامل أو استند على شيء ثابت.");
+if(r.iso>=3200)h.push("ISO عالي: توقع حبيبات. قرّب من النافذة أو أضف ضوءًا.");
+h.push("توازن الأبيض: "+(e>=14?"نهار":e>=11?"غائم":e>=8?"ظلال":e>=5?"تلقائي أو حسب اللمبة":"يدوي حسب مصدر الضوء"));
+h.push("الأرقام تقديرية: راجع الهستوجرام وعدّل بنصف ستوب.");
+$("rr").innerHTML=h.map(x=>`<p>${x}</p>`).join("")}
+$("pl").onchange=$("pu").onchange=run;
+function ld(f,img){const viaImg=()=>new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{img.onload=()=>res({el:img,w:img.naturalWidth,h:img.naturalHeight});img.onerror=rej;img.src=r.result};r.readAsDataURL(f)});
+return window.createImageBitmap?createImageBitmap(f,{resizeWidth:640,resizeQuality:"medium"}).catch(()=>createImageBitmap(f)).then(bm=>({el:bm,w:bm.width,h:bm.height})).catch(viaImg):viaImg()}
+$("pic").onchange=function(){const f=this.files[0];if(!f)return;const img=$("pv");$("an").hidden=false;$("st").innerHTML="<p>جاري التحليل…</p>";
+Promise.race([Promise.all([f.slice(0,262144).arrayBuffer(),ld(f,img)]),new Promise((_,b)=>setTimeout(()=>b(new Error("timeout")),25000))]).then(a=>{
+let x=null;try{x=exif(a[0])}catch(e){}
+const im=a[1],W=Math.min(640,im.w),H=Math.max(1,Math.round(W*im.h/im.w)),cv=$("cv");cv.width=W;cv.height=H;const g=cv.getContext("2d");g.drawImage(im.el,0,0,W,H);
+const aw=160,ah=Math.max(8,Math.round(aw*H/W)),c=document.createElement("canvas");c.width=aw;c.height=ah;const q=c.getContext("2d");q.drawImage(cv,0,0,aw,ah);
+const d=q.getImageData(0,0,aw,ah).data,n=aw*ah,Y=new Float32Array(n),hl=new Array(256).fill(0),hb=[0,1,2].map(()=>new Array(64).fill(0)),pb={};
+let s=0,hi=0,lo=0,wm=0,sat=0,cn=0,cc=0;
+for(let i=0;i<n;i++){const r=d[i*4],gg=d[i*4+1],b=d[i*4+2],y=.299*r+.587*gg+.114*b;Y[i]=y;s+=y;hl[y|0]++;hb[0][r>>2]++;hb[1][gg>>2]++;hb[2][b>>2]++;if(y>=250)hi++;if(y<=5)lo++;wm+=r-b;const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);sat+=mx?(mx-mn)/mx:0;
+const k=(r>>5)*64+(gg>>5)*8+(b>>5),o=pb[k]||(pb[k]=[0,0,0,0]);o[0]++;o[1]+=r;o[2]+=gg;o[3]+=b;
+const px=i%aw,py=(i/aw)|0;if(px>aw*.3&&px<aw*.7&&py>ah*.3&&py<ah*.7){cn+=y;cc++}}
+const pc=p=>{let t=0;for(let i=0;i<256;i++){t+=hl[i];if(t>=n*p)return i}return 255},p5=pc(.05),p50=pc(.5),p95=pc(.95),m=s/n,em=(s-cn)/(n-cc),cm=cn/cc;
+let lv=0,es=0,ex=0,ey=0,cnt=0;
+for(let yy=1;yy<ah-1;yy++)for(let xx=1;xx<aw-1;xx++){const i=yy*aw+xx,v=Y[i],l=4*v-Y[i-1]-Y[i+1]-Y[i-aw]-Y[i+aw],e=Math.abs(Y[i+1]-v)+Math.abs(Y[i+aw]-v);lv+=l*l;cnt++;es+=e;ex+=e*xx;ey+=e*yy}
+const sharp=lv/cnt,cx=es?ex/es/aw:.5,cy=es?ey/es/ah:.5;
+const pts=[[1/3,1/3],[2/3,1/3],[1/3,2/3],[2/3,2/3]],nr=pts.reduce((b,p)=>Math.hypot(p[0]-cx,p[1]-cy)<Math.hypot(b[0]-cx,b[1]-cy)?p:b),cd=Math.hypot(nr[0]-cx,nr[1]-cy);
+g.strokeStyle="rgba(233,180,76,.75)";g.lineWidth=Math.max(1,W/300);g.beginPath();[1,2].forEach(k=>{g.moveTo(W*k/3,0);g.lineTo(W*k/3,H);g.moveTo(0,H*k/3);g.lineTo(W,H*k/3)});g.stroke();
+g.beginPath();g.arc(cx*W,cy*H,W/38,0,7);g.fillStyle="rgba(233,180,76,.45)";g.fill();g.strokeStyle="#fff";g.stroke();
+const hc=$("hg").getContext("2d");hc.fillStyle="#0d141b";hc.fillRect(0,0,400,90);const bw=400/64;
+const mxb=Math.max(...hb.flat());["#ff5a5a","#5aff8a","#5a9bff"].forEach((col,k)=>{hc.globalAlpha=.45;hc.fillStyle=col;hc.beginPath();hc.moveTo(0,90);hb[k].forEach((v,i)=>hc.lineTo(i*bw,90-Math.sqrt(v/mxb)*82));hc.lineTo(400,90);hc.fill()});
+hc.globalAlpha=1;if(hi*100/n>1){hc.fillStyle="#e9b44c";hc.fillRect(394,0,6,90)}if(lo*100/n>1){hc.fillStyle="#e9b44c";hc.fillRect(0,0,6,90)}
+const cl=(v)=>Math.max(0,Math.min(100,Math.round(v))),stops=Math.log2(Math.max(.001,(p50/255)**2.2)/.18),spread=p95-p5,hp=hi*100/n,lp=lo*100/n;
+const sc=[["التعريض",cl(100-Math.abs(stops)*38-hp*3-lp*1.5)],["التباين",cl(100-Math.abs(spread-200)/1.6)],["الحدة",cl(sharp/1.4)],["التكوين",cl(100-cd*260)]];
+$("sg").innerHTML=sc.map(z=>`<div><b>${z[0]}</b> <span class="note">${z[1]}/100</span><span class="bar"><i style="width:${z[1]}%"></i></span></div>`).join("");
+const cs=Object.values(pb).sort((a,b)=>b[0]-a[0]).map(o=>[o[1]/o[0],o[2]/o[0],o[3]/o[0]]),pl=[];
+cs.forEach(c=>{if(pl.length<5&&pl.every(p=>Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])>55))pl.push(c)});
+$("pl2").innerHTML=pl.map(c=>{const h="#"+c.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");return `<span style="background:${h}">${h}</span>`}).join("");
+let e,ev0;if(x&&x.t&&x.n&&x.i){e=Math.log2(x.n*x.n/x.t)-Math.log2(x.i/100)+Math.log2((m/255)**2.2/.18)}else{e=m<55?2:m<100?6:m<140?12:15}
+const ops=[2,6,9,10,12,15];$("pl").value=ops.reduce((b,o)=>Math.abs(o-e)<Math.abs(b-e)?o:b);
+const F=[],comp=(-Math.round(stops*3)/3).toFixed(1);
+F.push(Math.abs(stops)<=.6?"<b>التعريض:</b> متوازن.":`<b>التعريض:</b> ${stops>0?"فوق":"تحت"} تقريبًا بمقدار ${Math.abs(stops).toFixed(1)} ستوب. جرّب تعويض ${comp>0?"+":""}${comp}.`);
+if(hp>3)F.push(`<b>محروق:</b> ${hp.toFixed(1)}٪ من الصورة بلا تفاصيل. قلّل التعريض أو صوّر RAW.`);
+if(lp>10)F.push(`<b>ظلال مقفلة:</b> ${lp.toFixed(1)}٪ بلا تفاصيل. افتح الظلال أو أضف ضوءًا.`);
+F.push("<b>الإضاءة:</b> "+(spread>210?"قاسية بتباين عالٍ، فاختر ظلًا مفتوحًا أو عاكسًا.":spread<120?"ناعمة أو مسطحة، وتقدر تضيف تباينًا في التعديل.":"تباين مريح.")+(cm<em-25?" الموضوع أغمق من الخلفية: ضوء خلفي محتمل، فزد تعريض الوجه أو استخدم عاكسًا.":""));
+F.push("<b>الحدة:</b> "+(sharp<12?"الصورة ضبابية أو مهتزة. ثبّت الكاميرا وسرّع الغالق وتأكد من نقطة التركيز.":sharp<60?"مقبولة.":"حادة وواضحة.")+" <span class=\"note\">(تقدير تقريبي)</span>");
+F.push(`<b>التكوين:</b> مركز الاهتمام عند ${Math.round(cx*100)}٪ من العرض و${Math.round(cy*100)}٪ من الارتفاع. `+(Math.hypot(cx-.5,cy-.5)<.08?"الموضوع في المنتصف تمامًا، فجرّب إزاحته لتقاطع الأثلاث.":cd<.12?"قريب من نقطة قوة في قاعدة الأثلاث، ممتاز.":`حرّكه نحو التقاطع ${cy<.5?"العلوي":"السفلي"} ${cx<.5?"الأيسر":"الأيمن"}.`));
+const w=wm/n,sa=sat/n;F.push(`<b>الألوان:</b> ${w>14?"دافئة":w<-14?"باردة":"محايدة"}، والتشبع ${sa>.55?"عالٍ":sa>.25?"متوازن":"منخفض"}.`);
+if(x&&(x.m||x.t)){F.push(`<b>بيانات الصورة:</b> ${[x.m,x.l,x.f?Math.round(x.f)+"مم":"",x.n?"f/"+x.n.toFixed(1):"",x.t?fm(x.t):"",x.i?"ISO "+x.i:""].filter(Boolean).join(" · ")}`);
+if(x.t&&x.f&&x.t>1/(2*x.f))F.push(`<b>اهتزاز:</b> الغالق ${fm(x.t)} أبطأ من الحد الآمن لهذا البعد البؤري (1/${Math.round(2*x.f)}). استخدم حامل أو سرّع الغالق.`)}
+else F.push("<b>ملاحظة:</b> لا توجد بيانات EXIF، فقدّرت الإضاءة من السطوع. اضبط المكان بالأسفل لو التقدير غلط.");
+const TIP=["اضبط التعويض أو الإعدادات المقترحة بالأسفل.","غيّر نوع الضوء: ظل مفتوح، عاكس، أو ساعة ذهبية.","ثبّت الكاميرا وسرّع الغالق وراجع التركيز.","حرّك الموضوع لتقاطع الأثلاث أو جرّب قاعدة تكوين أخرى."],wk=sc.map((z,i)=>[z[1],i]).sort((a,b)=>a[0]-b[0]).slice(0,2).filter(z=>z[0]<75);
+if(wk.length)F.push("<b>أولوية التحسين:</b> "+wk.map(z=>sc[z[1]][0]+": "+TIP[z[1]]).join(" | "));
+else F.push("<b>مستوى ممتاز</b> في كل المحاور 🔥");
+$("st").innerHTML=F.map(z=>`<p>${z}</p>`).join("");$("an").hidden=false;run()}).catch(e=>{$("st").innerHTML="<p>"+(e&&e.message=="timeout"?"التحليل أخذ وقتًا طويلًا. جرّب صورة أصغر.":"ما قدرت أحلل الصورة ("+((e&&e.message)||"خطأ")+"). جرّب JPG أو PNG.")+"</p>";$("an").hidden=false})};
+const F=[1.8,2.8,4,5.6,8,11,16],PS=[104,88,72,58,46,38,30];let fi=1;
+function lensUp(){$("lens").style.setProperty("--p",PS[fi]+"px");$("fv").textContent="f/"+F[fi]}
+$("lens").onclick=()=>{fi=(fi+1)%F.length;lensUp()};
+$("lens").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();$("lens").click()}};
+lensUp();
+const AD={video:{phone:[
+["CapCut","مجاني، وPro بـ $19.99 شهريًا",1,"جوال وكمبيوتر وويب","فيديوهات قصيرة لسناب وتيك توك وريلز بسرعة.","الترجمة التلقائية والقوالب توفر عليك وقت.",1],
+["Adobe Premiere mobile","مجاني بدون علامة مائية",1,"آيفون وأندرويد","مونتاج 4K مجاني بدون دفع مقدم.","يشتغل مع بقية برامج أدوبي."],
+["LumaFusion","$29.99 مرة واحدة",0,"آيفون وآيباد وأندرويد","مونتاج جاد بدون اشتراك شهري.","مسارات متعددة للصوت والفيديو."],
+["DaVinci Resolve للآيباد","مجاني",1,"آيباد","أدوات المحترفين في الألوان على الشاشة اللمسية.","ابدأ فيه إذا تبي تتعلم تدريج الألوان."]],
+laptop:[
+["DaVinci Resolve","مجاني، وStudio بـ $295 مرة واحدة",1,"ويندوز وماك","مونتاج وألوان وصوت وتأثيرات في برنامج واحد.","النسخة المجانية كاملة وبدون علامة مائية.",1],
+["Adobe Premiere Pro","نحو $22.99 شهريًا بخطة سنوية",0,"ويندوز وماك","الفرق والمشاريع اللي تشتغل مع أدوبي.","فيه تجربة مجانية ٧ أيام قبل الاشتراك."],
+["Final Cut Pro","نحو $299.99 مرة واحدة",0,"ماك فقط","لمن يبي يدفع مرة واحدة ويشتغل على ماك.","سريع جدًا على أجهزة ماك."],
+["CapCut سطح المكتب","مجاني، وPro اختياري",1,"ويندوز وماك","تحرير سريع للفيديو القصير على شاشة كبيرة.","كمّل مشروع الجوال على اللابتوب."]]},
+photo:{phone:[
+["Snapseed","مجاني بدون إعلانات",1,"آيفون وأندرويد","أفضل تطبيق مجاني لتعديل الصور.","استخدم التعديل الانتقائي لتفتيح الوجه فقط.",1],
+["Lightroom Mobile","مجاني بحساب أدوبي، والمزايا بالاشتراك",1,"آيفون وآيباد وأندرويد","تعديل RAW مع مزامنة مع اللابتوب.","احفظ ألوانك كـ Preset واستخدمه على كل صورك."],
+["VSCO","مجاني بمزايا محدودة",1,"آيفون وأندرويد","فلاتر ناعمة وألوان فنية.","خفّف قوة الفلتر إلى النصف ليبان طبيعي."],
+["Picsart","مجاني مع مزايا مدفوعة",1,"آيفون وأندرويد","ملصقات وتأثيرات وإزالة خلفية.","للمحتوى المرح لسناب وإنستقرام."]],
+laptop:[
+["Lightroom Classic","ضمن خطة التصوير من $14.99 شهريًا",0,"ويندوز وماك","تنظيم وتعديل مئات صور RAW بسرعة.","انسخ الإعدادات من صورة لعدة صور بنقرة.",1],
+["Photoshop","ضمن خطة التصوير",0,"ويندوز وماك","الإزالة والتركيب والتجميل المتقدم.","استخدمه بعد Lightroom، لا بدله."],
+["Darktable","مجاني",1,"ويندوز وماك ولينكس","أفضل بديل مجاني لـ Lightroom.","يحتاج وقت تتعلمه، لكنه قوي مع RAW."],
+["GIMP","مجاني",1,"ويندوز وماك ولينكس","أفضل بديل مجاني لفوتوشوب.","منحنى التعلم أعلى للمبتدئ."],
+["Canva","مجاني مع مزايا مدفوعة",1,"ويب وجوال وكمبيوتر","بوسترات وتصاميم ومنشورات جاهزة.","ابدأ من الجوال وكمّل على اللابتوب."]]}};
+let k1=0,k2=0,fo=0;
+function appsUp(){$("apl").innerHTML=AD[k1?"photo":"video"][k2?"laptop":"phone"].filter(a=>!fo||a[2]).map(a=>`<div class="app${a[6]?" top":""}"><b>${a[0]}</b>${a[6]?'<span class="tag">الأفضل</span>':""}<div class="mt"><span class="tag r">${a[1]}</span><span>${a[3]}</span></div><p>${a[4]}</p><p class="note">💡 ${a[5]}</p></div>`).join("")}
+chips($("a1"),["🎬 فيديو","🖼️ صور"],i=>{k1=i;appsUp()},0);
+chips($("a2"),["📱 جوال","💻 لابتوب"],i=>{k2=i;appsUp()},0);
+chips($("a3"),["الكل","مجاني فقط"],i=>{fo=i;appsUp()},0);
+function scene(k){return `<svg viewBox="0 0 400 260" role="img" aria-label="مشهد تجريبي"><defs><linearGradient id="sk${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4d8f"/><stop offset=".55" stop-color="#e98a5b"/><stop offset="1" stop-color="#f6c76b"/></linearGradient><linearGradient id="lk${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5a469"/><stop offset="1" stop-color="#1f3d63"/></linearGradient></defs><rect width="400" height="260" fill="url(#sk${k})"/><circle cx="270" cy="128" r="30" fill="#ffe7a8"/><path d="M0 170 L70 105 L125 150 L190 85 L260 160 L330 110 L400 165 L400 190 L0 190Z" fill="#2f3f66"/><path d="M0 190 L60 150 L130 185 L210 140 L300 188 L360 160 L400 185 L400 200 L0 200Z" fill="#1d2a47"/><rect y="195" width="400" height="65" fill="url(#lk${k})"/><ellipse cx="270" cy="206" rx="26" ry="5" fill="#ffe7a8" opacity=".5"/><circle cx="110" cy="186" r="6" fill="#0b1220"/><rect x="106" y="190" width="8" height="20" rx="3" fill="#0b1220"/></svg>`}
+const CP=[["أصلي","","الصورة كما صُوّرت."],
+["سينمائي","contrast(1.15) saturate(1.2) hue-rotate(-8deg) sepia(.15)","الظلال تميل للأزرق المخضر والإضاءات للبرتقالي. ارفع التباين وخفّف التشبع شوي."],
+["دافئ ذهبي","sepia(.35) saturate(1.3) brightness(1.05)","ارفع الحرارة +٥ إلى +١٥ وخفّف الأخضر. ممتاز للغروب والبورتريه."],
+["بارد","hue-rotate(15deg) saturate(1.1) brightness(.95) contrast(1.05)","اخفض الحرارة وأضف أزرق للظلال. يناسب الصباح والمدن."],
+["أبيض وأسود","grayscale(1) contrast(1.25)","ركّز على التباين والملمس بدل الألوان."],
+["رتروّ","sepia(.55) contrast(.9) brightness(1.05) saturate(.9)","ارفع الأسود قليلًا (Faded) وخفّف التباين مع لمسة سيبيا."],
+["نيون ليلي","saturate(1.8) contrast(1.2) hue-rotate(-25deg) brightness(.9)","زد التشبع وحرّك الألوان نحو الوردي والأزرق. للمدن بالليل."]];
+$("cs").innerHTML=scene("a");let ci=0;
+function colUp(){const b=$("cb").value,c=$("cn").value,v=$("csat").value;$("cbo").textContent=b+"%";$("cno").textContent=c+"%";$("cvo").textContent=v+"%";
+$("cs").style.filter=`${CP[ci][1]} brightness(${b}%) contrast(${c}%) saturate(${v}%)`}
+chips($("cc"),CP.map(x=>x[0]),i=>{ci=i;$("ct").innerHTML=`<p><b>الوصفة:</b> ${CP[i][2]}</p>`;$("cb").value=$("cn").value=$("csat").value=100;colUp()},1);
+["cb","cn","csat"].forEach(x=>$(x).oninput=colUp);
+const Ln=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`,Cr=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const grid=(x1,x2,y1,y2,dots)=>Ln(x1,0,x1,260)+Ln(x2,0,x2,260)+Ln(0,y1,400,y1)+Ln(0,y2,400,y2)+(dots?[x1,x2].map(x=>Cr(x,y1,5)+Cr(x,y2,5)).join(""):"");
+const CO=[["بدون","",""],
+["قاعدة الأثلاث",grid(133,267,87,173,1),"قسّم الكادر لتسعة أجزاء وضع الموضوع على التقاطعات. الأنسب للبورتريه والمناظر: جرّب العين على تقاطع علوي."],
+["النسبة الذهبية",grid(153,247,99,161,1),"خطوط أقرب للمنتصف من الأثلاث، وتعطي توازنًا هادئًا. للمشاهد الهادئة والعمارة والمنتجات."],
+["الأقطار",Ln(0,0,400,260)+Ln(0,260,400,0),"اجعل الخطوط الرئيسية تمشي مع القطر لتعطي حركة وعمقًا. للطرق والأسوار والأمواج."],
+["المنتصف والتماثل",Ln(200,0,200,260)+Ln(0,130,400,130)+Cr(200,130,40),"الموضوع في المنتصف مع توازن يمين ويسار. للانعكاسات والمباني المتماثلة والصور الجريئة."],
+["خطوط موجّهة",Ln(0,260,270,140)+Ln(130,260,270,140)+Ln(400,260,270,140)+Ln(0,200,270,140)+Cr(270,140,6),"استخدم طريقًا أو سورًا أو نهرًا ليقود عين المشاهد للموضوع. للشوارع والمناظر والعمارة."],
+["إطار داخل إطار",'<rect x="50" y="35" width="300" height="190" rx="6"/>',"استخدم بابًا أو نافذة أو قوسًا ليحيط بالموضوع ويعطي عمقًا وقصة."],
+["المثلثات",'<path d="M200 40 L90 225 L310 225Z"/>',"رتّب العناصر على شكل مثلث لتعطي ثباتًا وقوة. للبورتريه الجماعي والمنتجات."],
+["المساحة السلبية",'<rect x="0" y="0" width="266" height="260" fill="#e9b44c" fill-opacity=".14" stroke="none"/>'+Ln(266,0,266,260),"اترك مساحة فارغة واسعة حول موضوع صغير لتعطي هدوءًا وفخامة."],
+["الطبقات",Ln(0,100,400,100)+Ln(0,195,400,195)+'<text x="200" y="60" fill="#e9b44c" stroke="none" text-anchor="middle" font-size="14">خلفية</text><text x="200" y="152" fill="#e9b44c" stroke="none" text-anchor="middle" font-size="14">وسط</text><text x="200" y="235" fill="#e9b44c" stroke="none" text-anchor="middle" font-size="14">مقدمة</text>',"ضع عنصرًا في المقدمة والوسط والخلفية لعمق ثلاثي الأبعاد."]];
+$("cm").innerHTML=scene("b")+'<svg class="ov" id="ovl" viewBox="0 0 400 260"></svg>';
+chips($("cp"),CO.map(x=>x[0]),i=>{$("ovl").innerHTML=`<g stroke="#e9b44c" stroke-width="1.5" fill="none">${CO[i][1]}</g>`;$("cr").innerHTML=CO[i][2]?`<p>${CO[i][2]}</p>`:"<p>اختر قاعدة لتظهر خطوطها على المشهد.</p>"},1);
+const CH=["صوّر ٢٠ لقطة لنفس الموضوع من زوايا مختلفة.","صوّر بورتريه بضوء النافذة فقط.","صوّر ٥ لقطات تكون العين فيها على تقاطع قاعدة الأثلاث.","اطلع وقت الساعة الذهبية وصوّر ظلالًا طويلة.","صوّر حركة بغالق بطيء (ماء أو سيارات) بحدود 1/15.","صوّر فيديو ١٥ ثانية بقاعدة ١٨٠° وكاميرا ثابتة.","عدّل أفضل صورة، وانشرها، وشارك الموقع مع صديق."];
+let dn=[];try{dn=JSON.parse(localStorage.getItem("ch7")||"[]")}catch(e){}
+$("tl").innerHTML=CH.map((t,i)=>`<label class="task${dn.includes(i)?" d":""}"><input type="checkbox" data-i="${i}"${dn.includes(i)?" checked":""}><span><b>اليوم ${i+1}</b>${t}</span></label>`).join("");
+function prog(){$("pg").style.width=dn.length/7*100+"%";$("pt").textContent=dn.length==7?"خلّصت التحدي كامل 🔥":`${dn.length} من 7`}
+function sv(){try{localStorage.setItem("ch7",JSON.stringify(dn))}catch(e){}}
+$("tl").onchange=e=>{const i=+e.target.dataset.i;dn=e.target.checked?[...dn.filter(x=>x!=i),i]:dn.filter(x=>x!=i);e.target.closest(".task").classList.toggle("d",e.target.checked);sv();prog()};
+$("chr").onclick=()=>{dn=[];sv();document.querySelectorAll("#tl input").forEach(c=>c.checked=false);document.querySelectorAll(".task").forEach(c=>c.classList.remove("d"));prog()};
+prog();
+nb.forEach(b=>b.addEventListener("click",()=>b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})));
+const TM=[["فجر","#1b2b5a","#e58a6a",12,-4,"#ffb98a","٣٠٠٠–٤٥٠٠ك","ناعم وهادئ","مناظر وأماكن هادئة","f/4، 1/60، ISO 400 مع حامل"],
+["شروق","#3c5a9c","#f2a65a",22,6,"#ffd08a","٣٠٠٠–٣٥٠٠ك","ذهبي ناعم","بورتريه ومناظر","f/2.8، 1/200، ISO 100"],
+["صباح","#4f8fd6","#bfe0f5",36,40,"#fff3c4","٥٠٠٠–٥٥٠٠ك","نظيف وواضح","شوارع وتصوير عام","f/5.6، 1/500، ISO 100"],
+["ظهر","#3d86e0","#9fd0f7",50,88,"#fffbe0","٥٥٠٠–٦٥٠٠ك","قاسٍ بظلال حادة","ابحث عن ظل مفتوح وتجنب البورتريه تحت الشمس","f/8، 1/1000، ISO 100"],
+["عصر","#5a95d6","#f0d6a0",68,46,"#ffe3a0","٤٥٠٠–٥٠٠٠ك","دافئ وموجّه","بورتريه وأحداث","f/4، 1/500، ISO 100"],
+["غروب","#38508f","#f07a4a",82,8,"#ffb070","٢٥٠٠–٣٥٠٠ك","ذهبي دافئ، أجمل وقت","سيلويت ومناظر","f/8، 1/125، ISO 100 وتعويض −٠٫٧"],
+["زرقاء","#14214a","#4c5f9c",50,-12,"#4c5f9c","٨٠٠٠–١٢٠٠٠ك","بارد وهادئ","مدن وأضواء مع حامل","f/4، 1/15، ISO 800"],
+["ليل","#050914","#141f3d",25,70,"#dfe8ff","حسب الإضاءة الصناعية","مظلم بأضواء صناعية","نجوم وأضواء المدينة","f/1.8–f/2.8، 15–25 ث، ISO 1600 مع حامل"]];
+function tmUp(){const t=TM[$("tm").value];$("tmo").textContent=t[0];$("sk2").style.background=`linear-gradient(${t[1]},${t[2]})`;const s=$("sn");s.style.left=t[3]+"%";s.style.bottom=t[4]+"%";s.style.background=t[5];s.style.setProperty("--g",t[5]);
+$("tr").innerHTML=`<p><b>الحرارة اللونية:</b> ${t[6]}</p><p><b>جودة الضوء:</b> ${t[7]}</p><p><b>الأنسب لـ:</b> ${t[8]}</p><p><b>إعداد كمثال:</b> ${t[9]}</p>`}
+$("tm").oninput=tmUp;tmUp();
+const GR={"📷 كاميرا":["الكاميرا وبطارية مشحونة","بطارية احتياطية","كروت ذاكرة فاضية","قطعة تنظيف للعدسات","حقيبة تحمي الجهاز","حامل خفيف"],"🎬 فيديو":["مايك لاقط أو خارجي","فلتر ND","جمبال أو حامل","شاحن متنقل","مساحة تخزين كافية","إضاءة صغيرة"],"📱 جوال":["مساحة تخزين فاضية","تنظيف عدسة الجوال","حامل جوال صغير","شاحن متنقل","مايك لاقط","جمبال للجوال"]};
+let gk="",gs=[];try{gs=JSON.parse(localStorage.getItem("gear")||"[]")}catch(e){}
+chips($("gc"),Object.keys(GR),i=>{gk=Object.keys(GR)[i];$("gl").innerHTML=GR[gk].map((t,j)=>`<label class="task${gs.includes(gk+j)?" d":""}"><input type="checkbox" data-k="${gk+j}"${gs.includes(gk+j)?" checked":""}><span>${t}</span></label>`).join("")},0);
+$("gl").onchange=e=>{const k=e.target.dataset.k;gs=e.target.checked?[...gs.filter(x=>x!=k),k]:gs.filter(x=>x!=k);e.target.closest(".task").classList.toggle("d",e.target.checked);try{localStorage.setItem("gear",JSON.stringify(gs))}catch(x){}};
+const GL=[["ستوب","مضاعفة كمية الضوء أو تنصيفها. زيادة ستوب تعني ضعف الضوء."],["الفتحة (f)","فتحة العدسة. الرقم الأصغر يعني ضوءًا أكثر وخلفية أنعم."],["سرعة الغالق","مدة تعريض الحساس للضوء. السريع يجمّد الحركة."],["ISO","حساسية الحساس. الأعلى يفتّح الصورة لكن يزيد الحبيبات."],["البوكيه","نعومة الخلفية المموهة خارج التركيز."],["عمق الميدان","المسافة اللي تظهر حادة في الصورة."],["RAW","ملف خام يحفظ بيانات أكثر للتعديل."],["الهستوجرام","رسم يوضح توزيع الظلال والإضاءات في الصورة."],["ND","فلتر يقلل الضوء بدون تغيير اللون."],["EXIF","بيانات الإعدادات المحفوظة داخل الصورة."],["المدى الديناميكي","الفرق بين أغمق وأفتح منطقة تقدر الكاميرا تسجلها."],["توازن الأبيض","تعديل الحرارة اللونية لتبدو الألوان طبيعية."],["Log","ملف فيديو مسطح يحفظ تفاصيل أكثر للتلوين."],["الساعة الذهبية","الساعة بعد الشروق وقبل الغروب، ضوء دافئ وناعم."]];
+function glUp(){const q=$("gq").value.trim().toLowerCase(),r=GL.filter(x=>(x[0]+x[1]).toLowerCase().includes(q));$("gt").innerHTML=r.length?r.map(x=>`<p><b>${x[0]}:</b> ${x[1]}</p>`).join(""):"<p>ما لقيت المصطلح.</p>"}
+$("gq").oninput=glUp;glUp();
+const LV=[["🌱 مبتدئ","أساسيات التصوير"],["⚡ متوسط","التعريض والعدسات"],["🔥 محترف","ستوبات وحسابات"]];
+const Q=[[
+["أي ISO يعطي أقل حبيبات؟",["100","1600","6400"],0,"ISO المنخفض أنظف، لكنه يحتاج ضوءًا أكثر."],
+["أي فتحة تعطي خلفية أنعم؟",["f/1.8","f/8","f/16"],0,"الرقم الأصغر يعني فتحة أوسع وعمق ميدان أقل."],
+["غالق 1/1000 يفيد في؟",["تجميد الحركة","تصوير النجوم","تنعيم الماء"],0,"الغالق السريع يوقف الحركة."],
+["أفضل وقت للضوء الدافئ الناعم؟",["الظهر","الساعة الذهبية","منتصف الليل"],1,"بعد الشروق وقبل الغروب بساعة تقريبًا."],
+["أي صيغة تحفظ بيانات أكثر للتعديل؟",["JPG","RAW","GIF"],1,"RAW ملف خام يعطيك مرونة في الألوان والإضاءة."],
+["في البورتريه، على وين تركز؟",["الأنف","العين","الأذن"],1,"العين الأقرب للكاميرا لازم تكون حادة."],
+["فائدة الحامل (الترايبود)؟",["تثبيت الكاميرا مع غالق بطيء","تكبير الصورة","زيادة الضوء"],0,"يمنع الاهتزاز عند الغالق البطيء."],
+["قاعدة الأثلاث تقسم الكادر إلى؟",["٤ أجزاء","٩ أجزاء","جزأين"],1,"بخطين أفقيين وخطين عموديين."]],[
+["غالق 1/60 بدل 1/125: كم ستوب ضوء أكثر؟",["ستوب واحد","ستوبان","نصف ستوب"],0,"مضاعفة المدة تساوي ستوبًا."],
+["أي إعداد يزيد عمق الميدان؟",["فتحة أضيق f/11","فتحة أوسع f/2","رفع ISO"],0,"الفتحة الأضيق تُظهر مساحة أكبر حادة."],
+["فيديو 24 fps، أي غالق حسب قاعدة ١٨٠°؟",["1/48","1/24","1/500"],0,"الغالق = ضعف الفريمات."],
+["الصورة محروقة. أنسب حل؟",["تقليل التعريض","رفع ISO","فتح الفتحة"],0,"قلّل الضوء بالغالق أو الفتحة أو التعويض."],
+["فائدة فلتر ND؟",["تقليل الضوء بدون تغيير اللون","زيادة الحدة","تدفئة اللون"],0,"يسمح بغالق بطيء أو فتحة واسعة في الشمس."],
+["القياس النقطي (Spot) يفيد عند؟",["وجه أمام خلفية ساطعة","المناظر الواسعة فقط","الفلاش فقط"],0,"يقيس الضوء على الوجه فقط."],
+["أي عدسة تضغط الخلفية وتقرّبها؟",["مقربة (تيليفوتو)","واسعة","فيش آي"],0,"البعد البؤري الطويل يضغط المسافات."],
+["ISO عالٍ مع إضاءة جيدة يؤدي إلى؟",["حبيبات بلا حاجة","صورة أحدّ","خلفية أنعم"],0,"ارفع ISO فقط لما تحتاج."]],[
+["فتحت من f/4 إلى f/2.8 (ستوب أوسع). أي غالق يحافظ على الإضاءة من 1/125؟",["1/250","1/60","1/125"],0,"ضوء أكثر بستوب، فنسرّع الغالق ستوبًا."],
+["مشهد شمس مباشرة، f/16 وISO 100: الغالق التقريبي؟",["1/100","1/15","1/1000"],0,"قاعدة Sunny 16: الغالق قريب من مقلوب ISO."],
+["لماذا نصوّر Log؟",["مدى ديناميكي أكبر للتلوين","تقليل حجم الملف","زيادة الحدة"],0,"الصورة المسطحة تحفظ تفاصيل الظلال والإضاءات."],
+["ND8 يقلل كم ستوب؟",["٣ ستوب","٨ ستوب","٢ ستوب"],0,"8 = 2 أس 3."],
+["قاعدة ٥٠٠ مع عدسة 20مم: أقصى مدة للنجوم تقريبًا؟",["25 ثانية","10 ثواني","60 ثانية"],0,"500 ÷ 20 = 25."],
+["شلال بنعومة الماء في النهار، تحتاج؟",["غالق بطيء مع ND وحامل","ISO عالي","غالق 1/4000"],0,"ND يسمح بغالق بطيء بدون حرق الصورة."],
+["لمبة دافئة وتوازن أبيض على نهار. النتيجة؟",["صورة برتقالية أدفأ","صورة زرقاء باردة","لا تغيير"],0,"نهار يفترض ضوءًا أبرد، فيبقى الدفء ظاهرًا."],
+["صوّرت 120 fps وشغّلته 24: كم مرة أبطأ؟",["٥ مرات","مرتان","١٠ مرات"],0,"120 ÷ 24 = 5."]]];
+const CT=[["التعريض","العمق والتركيز","التعريض","الإضاءة","التعديل والألوان","العمق والتركيز","المعدات والعدسات","التكوين"],["التعريض","العمق والتركيز","الفيديو","التعريض","المعدات والعدسات","الإضاءة","المعدات والعدسات","التعريض"],["التعريض","الإضاءة","الفيديو","المعدات والعدسات","التعريض","المعدات والعدسات","التعديل والألوان","الفيديو"]];
+Q.forEach((L,i)=>L.forEach((q,j)=>{q[4]=CT[i][j]}));
+Q[0].push(
+["ضوء النافذة الجانبي للبورتريه يعطي؟",["ظلالًا ناعمة تبرز الوجه","صورة مسطحة","حبيبات"],0,"الضوء الجانبي الناعم يعطي شكلًا للوجه.","الإضاءة"],
+["أفضل مكان للشخص في يوم مشمس؟",["ظل مفتوح","تحت شمس الظهر مباشرة","داخل غرفة مظلمة"],0,"الظل المفتوح يعطي ضوءًا ناعمًا بدون تقطيب العينين.","الإضاءة"],
+["أنسب ارتفاع لتصوير شخص بشكل طبيعي؟",["مستوى العين","من الأرض دائمًا","من فوق دائمًا"],0,"مستوى العين أسهل زاوية وأكثرها طبيعية.","التكوين"],
+["أنسب فريمات لفيديو سوشال عادي؟",["30","1","500"],0,"30 fps حركة طبيعية وحجم مناسب.","الفيديو"],
+["الصورة مظلمة. أي حل مناسب؟",["زيادة التعريض (فتحة أوسع أو ISO)","تضييق الفتحة","تسريع الغالق"],0,"المطلوب ضوء أكثر يصل للحساس.","التعريض"],
+["الزووم الرقمي مقارنة بالبصري؟",["يقص الصورة ويقلل الجودة","نفس الشيء","أحسن دائمًا"],0,"استخدم العدسة المقربة أو اقترب بنفسك.","المعدات والعدسات"]);
+Q[1].push(
+["الضوء الخلفي القوي يسبب غالبًا؟",["وجهًا مظلمًا (سيلويت)","حبيبات","صورة أحدّ"],0,"ارفع تعريض الوجه أو استخدم عاكسًا.","الإضاءة"],
+["العاكس (Reflector) يفيد في؟",["ملء ظلال الوجه","تقليل الحبيبات","زيادة الحدة"],0,"يرجّع الضوء على المناطق المظلمة.","الإضاءة"],
+["أي توازن أبيض لمشهد غائم؟",["غائم","تنجستن","فلورسنت"],0,"إعداد غائم يدفّئ الصورة ليعوّض برودة الضوء.","التعديل والألوان"],
+["الخطوط الموجّهة تفيد في؟",["قيادة العين للموضوع","زيادة الحدة","تقليل الضوء"],0,"طريق أو سور يوجّه نظر المشاهد.","التكوين"],
+["التحويل لأبيض وأسود يبرز؟",["التباين والملمس","الألوان الزاهية","الحرارة اللونية"],0,"بدون ألوان، يصير الشكل والإضاءة هما البطل.","التعديل والألوان"],
+["لجوال في الفيديو، أنسب خطوة قبل التسجيل؟",["قفل التعريض والتركيز","رفع ISO","الزووم الرقمي"],0,"تمنع تغيّر الإضاءة أثناء اللقطة.","الفيديو"]);
+Q[2].push(
+["الساعة الزرقاء تعني؟",["الضوء بعد الغروب قبل الظلام","الظهر","منتصف الليل"],0,"سماء زرقاء ناعمة وأضواء المدينة بدأت تظهر.","الإضاءة"],
+["تبي خلفية أغمق بنفس إضاءة الشخص. الحل؟",["قرّب الشخص من الضوء وابعد الخلفية","ارفع ISO","وسّع الفتحة"],0,"الضوء يضعف بالمسافة (قانون التربيع العكسي).","الإضاءة"],
+["التركيز على العين في f/1.8 يحتاج؟",["دقة عالية لأن العمق ضيق","لا يحتاج","فتحة أضيق فقط"],0,"العمق الضيق يعني هامش خطأ صغير.","العمق والتركيز"],
+["بوكيه أكبر بنفس الإطار؟",["بعد بؤري أطول وفتحة أوسع","فتحة أضيق","ISO أعلى"],0,"البعد الطويل يضغط الخلفية والفتحة الواسعة تنعّمها.","العمق والتركيز"],
+["من ISO 100 إلى 400 فقط، ماذا يحصل للإضاءة؟",["أفتح بمقدار ستوبين","أظلم ستوبين","لا تغيير"],0,"كل مضاعفة لـ ISO تساوي ستوبًا.","التعريض"],
+["أي إضاءة تعتبر ناعمة؟",["مصدر كبير قريب من الموضوع","مصدر صغير بعيد","شمس الظهر"],0,"كلما كبر المصدر نسبة للموضوع نعمت الظلال.","الإضاءة"]);
+const TP={"التعريض":"راجع تبويب 🎛️ جرّب وغيّر الفتحة والغالق وISO وشوف أثرها.","العمق والتركيز":"جرّب فتحات مختلفة على نفس الموضوع وقارن الخلفية، وركّز دائمًا على العين.","الإضاءة":"افتح تبويب 🌅 الضوء وجرّب أوقات اليوم، وصوّر نفس الشخص بضوء النافذة وفي الظل المفتوح.","التكوين":"افتح تبويب 🧩 التكوين وجرّب قاعدة كل يوم، وصوّر ٥ صور بقاعدة واحدة.","الفيديو":"راجع قسم الفيديو في ⚙️ الإعدادات وحاسبة ١٨٠°، وجرّب لقطة ١٥ ثانية.","المعدات والعدسات":"راجع تبويب 📐 الزوايا وجرّب العدسة الواسعة والمقربة على نفس المشهد.","التعديل والألوان":"افتح 🎨 الألوان و🛠️ البرامج وجرّب ستايلًا واحدًا على صورك."};
+let ct={};
+function an(){const e=Object.entries(ct).map(([k,v])=>[k,v[0],v[1]]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]),w=e.filter(x=>x[1]<x[2]).slice(0,2);
+return `<div class="rows" style="margin-top:12px"><p><b>تحليل مستواك حسب المجال</b></p>`+e.map(x=>`<p>${x[0]} <span class="note">${x[1]} من ${x[2]}</span><span class="bar" style="display:block;margin:6px 0 0"><i style="width:${Math.round(x[1]/x[2]*100)}%"></i></span></p>`).join("")+(w.length?`<p><b>لازم تقوّي:</b> ${w.map(x=>x[0]).join(" و")}</p>`+w.map(x=>`<p>💡 ${TP[x[0]]}</p>`).join(""):`<p><b>ما عندك نقطة ضعف في هذا المستوى 🔥</b> جرّب مستوى أعلى.</p>`)+`</div>`}
+const vOv=i=>()=>`<div class="sc" style="margin:12px 0 0">${scene("o"+i+qi)}<svg class="ov" viewBox="0 0 400 260"><g stroke="#e9b44c" stroke-width="1.5" fill="none">${CO[i][1]}</g></svg></div>`;
+const vFl=f=>()=>`<div class="sc" style="margin:12px 0 0;filter:${f}">${scene("f"+qi)}</div>`;
+const vTm=i=>()=>{const t=TM[i];return `<div class="sc sk" style="margin:12px 0 0;background:linear-gradient(${t[1]},${t[2]})"><i style="left:${t[3]}%;bottom:${t[4]}%;background:${t[5]};--g:${t[5]}"></i></div>`};
+Q[0].push(
+["🖼️ الخطوط على الصورة تمثل أي قاعدة؟",["قاعدة الأثلاث","المثلثات","المنتصف"],0,"تسعة أجزاء بخطين أفقيين وخطين عموديين.","التكوين",vOv(1)],
+["🖼️ هذا الستايل أقرب لـ؟",["دافئ ذهبي","أبيض وأسود","نيون ليلي"],0,"ألوان دافئة وتشبع أعلى مع لمسة سيبيا.","التعديل والألوان",vFl(CP[2][1])],
+["🖼️ أي وقت يمثله هذا الضوء؟",["ظهر","غروب","فجر"],0,"الشمس عالية: ضوء قاسٍ وظلال حادة.","الإضاءة",vTm(3)]);
+Q[1].push(
+["🖼️ ما حال التعريض في الصورة؟",["مظلمة (تحت تعريض)","محروقة","مضبوطة"],0,"ضوء أقل من اللازم. زد ISO أو افتح الفتحة.","التعريض",vFl("brightness(.4)")],
+["🖼️ الخطوط على الصورة تمثل؟",["الأقطار","الأثلاث","الطبقات"],0,"خطان قطريان يعطيان حركة وعمقًا.","التكوين",vOv(3)],
+["🖼️ أي وقت يمثله هذا الضوء؟",["غروب","ظهر","ليل"],0,"شمس قريبة من الأفق وسماء برتقالية.","الإضاءة",vTm(5)]);
+Q[2].push(
+["🖼️ ما حال التعريض في الصورة؟",["محروقة (فوق تعريض)","مظلمة","مضبوطة"],0,"ضوء أكثر من اللازم. قلّل ISO أو سرّع الغالق.","التعريض",vFl("brightness(2.2)")],
+["🖼️ الخطوط على الصورة تمثل؟",["خطوط موجّهة","إطار داخل إطار","أثلاث"],0,"خطوط تتجمع عند نقطة واحدة وتقود العين.","التكوين",vOv(5)],
+["🖼️ أي وقت يمثله هذا الضوء؟",["الساعة الزرقاء","غروب","عصر"],0,"سماء زرقاء داكنة والشمس تحت الأفق.","الإضاءة",vTm(6)]);
+function shareRes(){const t=`جبت ${qs} من ${qq.length} في اختبار ${LV[lv][0]} على مرشد المصور برو 📸 تحداني: https://claude.ai/artifact/XDoFSXkG3wM4wZbQtSkGVV`,m=$("shm");
+const cp=()=>{try{navigator.clipboard.writeText(t).then(()=>m.textContent="تم النسخ ✓ الصقه وأرسله",()=>m.textContent=t)}catch(e){m.textContent=t}};
+if(navigator.share)navigator.share({text:t}).catch(e=>{if(e.name!="AbortError")cp()});else cp()}
+let lv=0,qq=[],qi=0,qs=0,qa=false,co=[];
+const bst=()=>{try{return JSON.parse(localStorage.getItem("qbest")||"{}")}catch(e){return{}}};
+function lvPick(){const b=bst();$("qb").innerHTML=`<div class="chips" style="flex-direction:column">${LV.map((l,i)=>`<button class="chip" data-l="${i}" style="width:100%;text-align:right;padding:12px 18px;border-radius:14px"><b>${l[0]}</b><br><span class="note">${l[1]} · ${Q[i].length} أسئلة${b[i]!=null?" · أفضل نتيجة "+b[i]+"/"+Q[i].length:""}</span></button>`).join("")}</div>`}
+function startQ(i){lv=i;qq=[...Q[i]].sort(()=>Math.random()-.5);qi=0;qs=0;ct={};qz()}
+function qz(){const b=$("qb");
+if(qi>=qq.length){const r=qs/qq.length,m=bst();sendRes();if(m[lv]==null||qs>m[lv]){m[lv]=qs;try{localStorage.setItem("qbest",JSON.stringify(m))}catch(e){}}
+b.innerHTML=`<div class="rows"><p><b>${LV[lv][0]}:</b> نتيجتك ${qs} من ${qq.length}</p><p>${r==1?"🔥 ممتاز، مستوى المحترفين":r>=.75?"قوي جدًا":r>=.5?"جيد، كمّل تدرّب":"لا يضايقك، راجع القاموس وجرّب ثانية"}</p></div>${an()}<div class="chips" style="margin-top:12px"><button class="chip" data-a="again">إعادة المستوى</button><button class="chip" data-a="lv">غيّر المستوى</button><button class="chip" data-a="sh">📤 شارك نتيجتك</button>${r>=.75&&lv<2?'<button class="chip" data-a="next" style="background:var(--ac);color:#1a1405">المستوى التالي ←</button>':""}</div><p class="note" id="shm"></p><p class="note">نتيجتك تُحفظ بدون اسم لمساعدتنا نحسّن الموقع.</p>`;return}
+const q=qq[qi];qa=false;co=q[1].map((t,j)=>({t,ok:j==q[2]})).sort(()=>Math.random()-.5);
+b.innerHTML=`<p class="note">${LV[lv][0]} · ${qi+1} من ${qq.length}</p><div class="bar"><i style="width:${qi/qq.length*100}%"></i></div><div class="rows"><p><b>${q[0]}</b></p></div>${q[5]?q[5]():""}<div class="chips" style="margin-top:12px">${co.map((o,j)=>`<button class="chip" data-o="${j}">${o.t}</button>`).join("")}</div><div id="qf"></div>`}
+$("qb").onclick=e=>{const d=e.target.closest("[data-l],[data-o],[data-a]");if(!d)return;const D=d.dataset;
+if(D.l!=null)return startQ(+D.l);
+if(D.a=="nx"){qi++;return qz()}if(D.a=="sh")return shareRes();
+if(D.a)return D.a=="lv"?lvPick():startQ(D.a=="next"?lv+1:lv);
+if(qa)return;qa=true;const q=qq[qi],ok=co[D.o].ok,k=q[4];ct[k]=ct[k]||[0,0];ct[k][1]++;if(ok){qs++;ct[k][0]++}
+document.querySelectorAll("#qb [data-o]").forEach(x=>x.disabled=true);d.setAttribute("aria-pressed","true");
+document.querySelector(`#qb [data-o="${co.findIndex(x=>x.ok)}"]`).style.borderColor="#2e9e5b";
+$("qf").innerHTML=`<div class="rows" style="margin:12px 0"><p><b>${ok?"صح ✓":"غلط ✗"}</b> ${ok?"":"الصحيح: "+co.find(x=>x.ok).t+". "}${q[3]}</p></div><button class="chip" data-a="nx" style="background:var(--ac);color:#1a1405">${qi+1==qq.length?"شوف النتيجة":"التالي"}</button>`};
+lvPick();
+const KM=[[
+["Canon EOS R100","نحو $500","ميرورليس APS-C","أرخص طريق تدخل فيه عالم الكاميرات.","تجي أحيانًا ضمن باقات فيها أكثر من عدسة."],
+["Canon EOS R50 V","إطلاق $649، وعروض نحو $569","ميرورليس APS-C للفيديو","أول كاميرا لصانع المحتوى.","بدون عدسة منظار، وميزانيتها على الحساس والشاشة."],
+["Canon EOS R50","نحو $799","ميرورليس APS-C","أفضل ميزانية متوازنة للصور والفيديو.","عدساتها خفيفة ورخيصة نسبيًا.",1],
+["Canon EOS R10","نحو $1,030","ميرورليس APS-C","للهجين: صور وفيديو بنفس الجهاز.","عدسات APS-C من كانون متوفرة وبأسعار معقولة."]],[
+["Canon EOS R7","$1,599","ميرورليس APS-C","أفضل APS-C للصور والحركة والرياضة.","ممتازة مع العدسات المقربة."],
+["Sony A6700","$1,698 (إطلاق $1,398)","ميرورليس APS-C","أفضل APS-C للفيديو.","نظام عدسات سوني E واسع."],
+["Fujifilm X-T50","$1,599 (عرض $1,499)","ميرورليس APS-C","لمن يحب الألوان والتصميم الكلاسيكي.","السعر الأقل كان خصم الجمعة البيضاء ٢٠٢٦."],
+["Nikon Z5 II","نحو $1,597","ميرورليس فل فريم","أرخص طريق للفل فريم.","الحساس الكبير يعطي أداءً أفضل في الإضاءة الضعيفة.",1],
+["Sony ZV-E10 II","$1,298","ميرورليس APS-C للفلوق","أفضل كاميرا للفلوق وصناع المحتوى.","تركيز تلقائي قوي ومناسبة للفيديو القصير."]],[
+["Nikon Z6 III","نحو $2,100 (وعليه عروض)","ميرورليس فل فريم","الأكثر مرونة لمن يصوّر صور وفيديو.","سعرها أقل من A7 V وبأداء قوي.",1],
+["Canon EOS R6 Mark III","$2,799 (عروض نحو $2,599)","ميرورليس فل فريم 32MP","أفضل كاميرا شاملة للمحترف الهجين.","حساس مثبت وفيديو حتى 7K."],
+["Sony A7 V","$2,898","ميرورليس فل فريم 33MP","الأكثر مبيعًا، ونظام عدسات سوني الأوسع.","طُرحت ديسمبر ٢٠٢٥."],
+["Canon EOS R5 Mark II","إطلاق $4,299، والحالي نحو $4,399 (عروض $3,999)","ميرورليس فل فريم 45MP","دقة عالية وتصوير حتى 30 إطار بالثانية.","للتصوير الجاد والحركة."],
+["Nikon Z8","$4,297 (عروض $3,197)","ميرورليس فل فريم 45.7MP","أداء قريب من Z9 بسعر أقل وحجم أصغر.","اختيار قوي للمحترف."],
+["Sony A1 II","$6,998","ميرورليس فل فريم 50MP","قمة سوني للسرعة والدقة معًا.","للمحترفين فقط."]],[
+["Canon EOS R50 V","إطلاق $649، وعروض نحو $569","ميرورليس APS-C","بداية رخيصة لصناعة الفيديو.","مناسبة للفلوق والريلز."],
+["Sony ZV-E10 II","$1,298","ميرورليس APS-C","فلوق ويوتيوب.","شاشة ومايك ومزايا لصانع المحتوى."],
+["Sony A6700","$1,698 (إطلاق $1,398)","ميرورليس APS-C","أفضل APS-C للفيديو.","جسم صغير بجودة عالية."],
+["Canon EOS R6 Mark III","$2,799","ميرورليس فل فريم","صور وفيديو احترافي هجين.","فيديو حتى 7K."],
+["Sony FX3A","$4,298 (عرض $3,998)","كاميرا سينما فل فريم","أفضل ميرورليس للفيديو الاحترافي.","مصممة لصناعة الأفلام."]]];
+KM.push([
+["Blackmagic Cinema Camera 6K","إطلاق $2,595","سينما فل فريم (L-Mount)","فل فريم 6K مع Open Gate 3:2 بسعر منخفض.","مناسبة لمن يشتغل على DaVinci Resolve."],
+["Blackmagic Pocket Cinema 6K Pro","نحو $2,835","سينما Super 35","أرخص طريق لصورة سينمائية خام.","تركيب العدسات يختلف حسب موديل سلسلة Pocket."],
+["Canon EOS R5 C","نحو $3,199","ميرورليس سينما فل فريم","صور وفيديو سينمائي بجهاز واحد.","للأفلام القصيرة والإعلانات."],
+["Sony FX3","نحو $4,298 (عرض $3,998)","سينما فل فريم","كاميرا سينما صغيرة للجمبال والتصوير الحر.","من أشهر كاميرات السينما بين المستقلين.",1],
+["Canon EOS C80","نحو $5,599","سينما فل فريم","للإنتاج الاحترافي بتصميم أخف.","اختيار للأفلام والإعلانات."],
+["Canon EOS C400","نحو $8,799","سينما فل فريم","للإنتاج الكبير والأفلام.","فئة الاستوديوهات الصغيرة والمتوسطة."],
+["Sony FX6","نحو $8,876","سينما فل فريم","كاميرا عمل احترافية للأفلام والتلفزيون.","للأطقم المحترفة."]]);
+chips($("k1"),["🌱 مبتدئ","⚡ متوسط","🔥 محترف","🎬 فيديو","🎥 سينما"],i=>{$("kl").innerHTML=KM[i].map(c=>`<div class="app${c[5]?" top":""}"><b>${c[0]}</b>${c[5]?'<span class="tag">الأفضل</span>':""}<div class="mt"><span class="tag r">${c[1]}</span><span>${c[2]}</span></div><p>${c[3]}</p><p class="note">💡 ${c[4]}</p></div>`).join("")},0);
+const FF=[["الافتراضي","'Readex Pro'","'IBM Plex Sans Arabic'","Readex Pro"],["Cairo","'Cairo'","'Cairo'","Cairo"],["Tajawal","'Tajawal'","'Tajawal'","Tajawal"],["Almarai","'Almarai'","'Almarai'","Almarai"],["Noto Kufi","'Noto Kufi Arabic'","'Tajawal'","Noto Kufi Arabic"],["El Messiri","'El Messiri'","'Almarai'","El Messiri"],["Amiri كلاسيكي","'Amiri'","'Amiri'","Amiri"],["نسخ الجهاز","'Geeza Pro','Traditional Arabic','Noto Naskh Arabic','Droid Arabic Naskh',serif","'Geeza Pro','Traditional Arabic','Noto Naskh Arabic','Droid Arabic Naskh',serif",null],["سيريف","Georgia,'Times New Roman',serif","Georgia,'Times New Roman',serif",null],["نظام","system-ui,'Segoe UI',Roboto,sans-serif","system-ui,'Segoe UI',Roboto,sans-serif",null]];
+let fchk=0;
+function fChk(){FF.forEach((f,i)=>{if(!f[3])return;const b=$("fc").children[i];Promise.race([document.fonts.load(`16px "${f[3]}"`,"مرحبا"),new Promise((_,r)=>setTimeout(r,5000))]).then(r=>{if(!r.length)throw 0}).catch(()=>{b.textContent=f[0]+" ⚠";$("fmsg").hidden=false})})}
+let fx=0,fz=17;try{fx=+localStorage.getItem("ff")||0;fz=+localStorage.getItem("fz")||17}catch(e){}
+function fApply(){const f=FF[fx]||FF[0],r=document.documentElement.style;r.setProperty("--fh",f[1]+",Tahoma,sans-serif");r.setProperty("--fb",f[2]+",Tahoma,sans-serif");r.setProperty("--fs",fz+"px");try{localStorage.setItem("ff",fx);localStorage.setItem("fz",fz)}catch(e){}[...$("fc").children].forEach((c,j)=>c.setAttribute("aria-pressed",j==fx))}
+FF.forEach((f,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=f[0];b.style.fontFamily=f[2]+",Tahoma,sans-serif";b.onclick=()=>{fx=i;fApply()};$("fc").appendChild(b)});
+$("fm").onclick=()=>{fz=Math.max(14,fz-1);fApply()};$("fpz").onclick=()=>{fz=Math.min(24,fz+1);fApply()};$("fr").onclick=()=>{fx=0;fz=17;fApply()};
+$("fbt").onclick=()=>{const h=$("fp").hidden=!$("fp").hidden;if(!h&&!fchk){fchk=1;fChk()}$("fbt").setAttribute("aria-expanded",String(!h))};
+document.addEventListener("click",e=>{if(!$("fp").hidden&&!e.target.closest("#fp,#fbt")){$("fp").hidden=true;$("fbt").setAttribute("aria-expanded","false")}});
+fApply();
+/* إعدادات الإحصائيات: ضع هنا الرموز بعد التسجيل (اتركها فارغة لو ما تبي) */
+const GC="",CF="";
+if(GC){const e=document.createElement("script");e.async=true;e.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;e.src="//gc.zgo.at/count.js";document.head.appendChild(e)}
+if(CF){const e=document.createElement("script");e.defer=true;e.src="https://static.cloudflareinsights.com/beacon.min.js";e.dataset.cfBeacon=JSON.stringify({token:CF});document.head.appendChild(e)}
+nb.forEach((b,i)=>b.addEventListener("click",()=>{try{window.goatcounter.count({path:"tab-"+(i+1),title:b.textContent.trim(),event:true})}catch(e){}}));
+function sendRes(){try{const w=Object.entries(ct).filter(x=>x[1][0]<x[1][1]).map(x=>x[0]).join("، ");
+fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":"quiz-results",level:LV[lv][0],score:qs,total:qq.length,weak:w})}).catch(()=>{})}catch(e){}}
+
+const rowsH=a=>a.map(r=>r.length>1?`<p><b>${r[0]}:</b> ${r[1]}</p>`:`<p>${r[0]}</p>`).join("");
+const CN=[["الأساسيات",[["الفريمات","24 fps للشكل السينمائي، و60 أو 120 للسلو موشن."],["الغالق","قاعدة ١٨٠°: ضعف الفريمات، يعني 1/48 مع 24fps."],["نسبة العرض","2.39:1 للسينما، و1.85:1 أو 16:9 للعرض العادي."],["الدقة","4K حتى لو العرض 1080، فتعطيك مرونة في القص."],["ISO","استخدم ISO الأصلي (Base) وتجنب الرفع غير الضروري."],["الفتحة","اضبطها للعمق الذي تريده، وتحكّم بالضوء بفلتر ND."]]],
+["العدسات",[["24مم","مشاهد واسعة وإحساس بالمكان."],["35مم","الأكثر استخدامًا في القصص، وقريبة من نظرة العين."],["50مم","طبيعية وهادئة للحوار."],["85مم","لقطات قريبة بخلفية ناعمة وضغط جميل."],["أنامورفيك","بوكيه بيضاوي ولمعان أفقي مميز."],["نصيحة","العدسات الثابتة أفضل من الزووم، وT-stop أدق من f-stop في الإضاءة."]]],
+["الإضاءة",[["الثلاثية","ضوء رئيسي، وملء، وضوء خلفي لفصل الشخص عن الخلفية."],["المبررة","اجعل مصدر الضوء منطقيًا (نافذة، مصباح، شمس)."],["النسبة","4:1 بين الضوء الرئيسي والملء للدراما، و2:1 لمشهد ناعم."],["الألوان","دافئ للقرب والأمان، وبارد للغربة والتوتر."],["العناصر","مصابيح داخل المشهد (Practicals) وضباب خفيف تعطي عمقًا."],["النافذة","ضوء النافذة مع عاكس أرخص إضاءة سينمائية."]]],
+["حركة الكاميرا",[["ثابتة","للهدوء والتركيز على التمثيل."],["Pan وTilt","دوران أفقي أو رأسي لكشف المشهد."],["Push-in","اقتراب بطيء يزيد التوتر والتركيز."],["Pull-out","ابتعاد يعطي إحساس العزلة أو الكشف."],["Dolly وجمبال","حركة ناعمة جانبية أو أمامية."],["الكاميرا المحمولة","أسلوب واقعي وعصبي، فاستخدمه بحساب."]]],
+["الألوان",[["Log","صوّر Log لتحفظ تفاصيل أكثر ثم حوّله بـ LUT إلى Rec.709."],["الشكل المشهور","ظلال باردة (تيل) وإضاءات دافئة (برتقالي)."],["لون البشرة","ثبّته أولًا، وبعدها لوّن بقية الصورة."],["الأدوات","استخدم Waveform وVectorscope لا العين فقط."],["الحبيبات","أضف حبيبات فيلم خفيفة لشكل أقل رقمية."],["الاستمرارية","اجعل كل لقطات المشهد على نفس اللون والإضاءة."]]],
+["اللقطات",[["التأسيسية","تعرّف المكان قبل التفاصيل."],["الواسعة والمتوسطة","تعرض الحركة والعلاقات."],["القريبة","تنقل الإحساس والعاطفة."],["فوق الكتف","تربط بين شخصين في حوار."],["Insert وCutaway","تفاصيل صغيرة تساعد المونتاج."],["قاعدة المحور","لا تعبر خط النظر بين الشخصين وإلا ارتبك المشاهد."]]],
+["سير العمل",[["قبل التصوير","قائمة لقطات (Shot list) وستوري بورد."],["الموقع","كارت ألوان رمادي قبل أول لقطة لتصحيح الألوان لاحقًا."],["التسجيل","كروت ذاكرة سريعة وكافية، وفحص الصوت بالسماعة."],["النسخ الاحتياطي","قاعدة ٣-٢-١: ثلاث نسخ، على جهازين، ونسخة خارج المكان."],["التعديل","استخدم Proxy لتسريع المونتاج على الجهاز الضعيف."],["التسليم","H.264 أو H.265 للنشر، وProRes للأرشيف."]]]];
+chips($("cn1"),CN.map(x=>x[0]),i=>{$("cn2").innerHTML=rowsH(CN[i][1])},0);
+
+const sl=(a,d)=>["s",a,d],A2=[1.4,1.8,2,2.8,4,5.6,8,11,16,22].map(x=>["f/"+x,x]),S2=[[1/4000],[1/2000],[1/1000],[1/500],[1/250],[1/125],[1/60],[1/30],[1/15],[1/8],[1/4],[1/2],[1],[2],[4],[8],[15],[30],[60],[120]].map(x=>[fm(x[0]),x[0]]),I2=[100,200,400,800,1600,3200,6400,12800].map(x=>["ISO "+x,x]),CR=[["فل فريم",1],["APS-C كانون",1.6],["APS-C سوني/نيكون/فوجي",1.5],["مايكرو فور ثيردز",2]];
+const nr=(a,x)=>a.reduce((b,o)=>Math.abs(Math.log(o[1]/x))<Math.abs(Math.log(b[1]/x))?o:b),m3=v=>v>=1?v.toFixed(2)+" م":(v*100).toFixed(0)+" سم";
+const TOOLS=[
+{n:"تعريض متكافئ",i:[["n1","الفتحة الحالية",...sl(A2,4)],["t1","الغالق الحالي",...sl(S2,6)],["i1","ISO الحالي",...sl(I2,0)],["n2","الفتحة الجديدة",...sl(A2,2)],["i2","ISO الجديد",...sl(I2,0)]],
+f:v=>{const t=v.t1*(v.n2/v.n1)**2*(v.i1/v.i2),o=nr(S2,t);return[["الغالق المطلوب",fm(t)],["أقرب غالق قياسي",o[0]],["الفرق",Math.abs(Math.log2(o[1]/t)).toFixed(2)+" ستوب"],["الفكرة","تغيير الفتحة أو ISO يُعوَّض بالغالق للحفاظ على نفس الإضاءة."]]}},
+{n:"حاسبة ND",i:[["a","الغالق بدون فلتر",...sl(S2,5)],["b","الغالق المطلوب",...sl(S2,14)]],
+f:v=>{const st=Math.log2(v.b/v.a),r=Math.max(0,Math.round(st));return[["الفرق",st.toFixed(1)+" ستوب"],["الفلتر المناسب",r?`ND${2**r} (${r} ستوب)`:"لا تحتاج فلتر"],["الكثافة",(r*.3).toFixed(1)+" OD"],["ملاحظة",r>10?"أكثر من ١٠ ستوب: ركّب فلترين فوق بعض.":"ركّب الفلتر قبل التركيز اليدوي وراقب اللون."]]}},
+{n:"عمق الميدان",i:[["f","البعد البؤري (مم)","n",50],["n","الفتحة",...sl(A2,3)],["d","المسافة للموضوع (م)","n",3],["c","الحساس",...sl(CR,0)]],
+f:v=>{const f=v.f,c=.03/v.c,H=f*f/(v.n*c)+f,s=v.d*1000,nr_=s*(H-f)/(H+s-2*f),fr=s<H?s*(H-f)/(H-s):Infinity;return[["أقرب نقطة حادة",m3(nr_/1000)],["أبعد نقطة حادة",fr==Infinity?"إلى اللانهاية":m3(fr/1000)],["العمق الكلي",fr==Infinity?"غير محدود":m3((fr-nr_)/1000)],["المسافة الفرط بؤرية",m3(H/1000)],["نصيحة","ركّز عند المسافة الفرط بؤرية لتكون الصورة حادة من نصفها للأفق."]]}},
+{n:"الغالق الآمن",i:[["f","البعد البؤري (مم)","n",55],["c","الحساس",...sl(CR,0)],["st","التثبيت (ستوب)",...sl([0,1,2,3,4,5].map(x=>[x+" ستوب",x]),0)]],
+f:v=>{const e=v.f*v.c,b=1/e;return[["الغالق الآمن باليد","1/"+Math.round(1/(b/2**v.st))],["بدون تثبيت","1/"+Math.round(e)],["أقصى مدة للنجوم",(500/e).toFixed(0)+" ثانية (قاعدة 500)"],["تنبيه","هذه قواعد تقريبية، وقد تحتاج أسرع مع الحساسات عالية الدقة."]]}},
+{n:"تايم لابس",i:[["iv","الفاصل بين الصور (ث)","n",5],["cl","طول المقطع (ث)","n",10],["fp","الفريمات",...sl([24,25,30].map(x=>[x+" fps",x]),0)],["mb","حجم الصورة (MB)","n",25]],
+f:v=>{const fr=v.cl*v.fp,sh=fr*v.iv,h=Math.floor(sh/3600),m=Math.round(sh%3600/60);return[["عدد الصور",fr],["مدة التصوير",`${h} ساعة و${m} دقيقة`],["التخزين",(fr*v.mb/1000).toFixed(1)+" GB"],["نصيحة","غالق يدوي وتركيز يدوي وتوازن أبيض ثابت، وإلا يرجف المقطع."]]}},
+{n:"حجم الفيديو",i:[["br","معدل البيانات (Mbps)","n",200],["mn","المدة (دقيقة)","n",30]],
+f:v=>{const g=v.br*60*v.mn/8/1000,h=v.br*3600/8/1000;return[["حجم التسجيل",g.toFixed(1)+" GB"],["لكل ساعة",h.toFixed(0)+" GB"],["كروت 256GB",Math.ceil(g/230)],["ملاحظة","معدل البيانات تلقاه في قائمة الفيديو بكاميرتك."]]}}];
+function toolR(k){const t=TOOLS[k];$("tli").innerHTML=`<div class="in">${t.i.map(x=>`<div><label for="tx_${x[0]}">${x[1]}</label>${x[2]=="s"?`<select id="tx_${x[0]}">${x[3].map((o,j)=>`<option value="${o[1]}"${j==x[4]?" selected":""}>${o[0]}</option>`).join("")}</select>`:`<input id="tx_${x[0]}" type="number" inputmode="decimal" value="${x[3]}">`}</div>`).join("")}</div>`;
+const up=()=>{const v={};t.i.forEach(x=>v[x[0]]=+$("tx_"+x[0]).value);$("tlo").innerHTML=rowsH(t.f(v))};$("tli").oninput=$("tli").onchange=up;up()}
+chips($("tl1"),TOOLS.map(x=>x.n),toolR,0);
+
+const PH=[["🍎 آيفون",[["الصيغة","الإعدادات ثم الكاميرا ثم Formats: Most Compatible لو تبي JPG، وHigh Efficiency لتوفير المساحة."],["التعريض","اضغط على الشاشة واسحب الشمس لتعديل الضوء، واضغط مطولًا لقفل AE/AF."],["RAW","في الموديلات اللي تدعمه فعّل ProRAW من Formats للتعديل الاحترافي."],["الفيديو","Record Video: 4K عند 24 أو 30 للشكل السينمائي، و60 للحركة."],["وضع الأفلام","Cinematic mode في الموديلات الحديثة لخلفية ناعمة، وتقدر تعدل التركيز بعد التصوير."],["Action mode","للتصوير المتحرك بثبات عالٍ لما تمشي أو تجري."],["احتراف","موديلات Pro الأحدث تدعم ProRes وApple Log، ومعاها كرت أو تخزين كافي."],["تطبيقات","Blackmagic Camera (مجاني) يعطيك تحكم يدوي بالغالق وISO وتوازن الأبيض."]]],
+["🤖 سامسونج",[["الوضع الاحترافي","Pro أو Pro Video لتحكم يدوي بالغالق وISO والتركيز."],["RAW","تطبيق Expert RAW في الموديلات الداعمة لصور RAW بجودة عالية."],["الدقة","استخدم 12MP لصور يومية سريعة، و50MP للتفاصيل والقص."],["الفيديو","8K/4K عند 24 أو 30 للسينمائي، و60 للحركة."],["الليل","وضع الليل مع ثبات اليد لـ ٣–١٠ ثواني."],["الخيارات","Camera Assistant يعطيك خيارات إضافية مثل قفل التعريض."],["الزووم","التزم بالزووم البصري (3x أو 10x) وتجنب الرقمي."],["الأفق","فعّل الشبكة وAuto HDR للمناظر."]]],
+["🤖 بيكسل",[["Night Sight","يشتغل تلقائيًا في الإضاءة الضعيفة، ثبّت الجوال."],["التحكم","تحكم احترافي (Pro controls) في الموديلات الداعمة: غالق وISO وتركيز."],["RAW","فعّل RAW (DNG) من الإعدادات لو بدك تعدّل بنفسك."],["التعريض","اسحب ظل الإضاءة والتعريض المنفصلين في الواجهة."],["الفيديو","4K عند 30 أو 60، وفعّل التثبيت للمشي."],["الوجه","ركّز على الوجه، وتعويض سالب خفيف في الشمس."],["المناظر","فعّل HDR+ (يعمل تلقائيًا) وثبّت الأفق."],["نصيحة","ألوان بيكسل طبيعية، فعدّل بخفة."]]],
+["🤖 شاومي وغيرها",[["الوضع اليدوي","Pro mode موجود تقريبًا في كل الجوالات الأندرويد بأسماء مختلفة."],["الدقة","نفس مبدأ 12MP للسرعة ودقة أعلى للتفاصيل."],["الفيديو","4K 30 للسينمائي، و60 للحركة، والغالق التلقائي يقارب 1/60."],["الألوان","اختر ستايل طبيعي بدل فلاتر قوية، وعدّل لاحقًا."],["الإضاءة","اضغط واسحب لتعديل التعريض وتجنب الشمس خلف الشخص."],["الثبات","استخدم جمبال أو حامل صغير للفيديو."],["تطبيقات","جرّب Blackmagic Camera أو تطبيقات كاميرا يدوية من المتجر."],["ملاحظة","أسماء الخيارات تختلف حسب الشركة والإصدار."]]]];
+chips($("ph1"),PH.map(x=>x[0]),i=>{$("ph2").innerHTML=rowsH(PH[i][1])},0);
+</script>
+<form name="quiz-results" method="POST" data-netlify="true" hidden><input type="hidden" name="form-name" value="quiz-results"><input name="level"><input name="score"><input name="total"><input name="weak"></form>
+</body>
+</html>
